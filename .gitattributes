@@ -1,0 +1,12 @@
+* text=auto
+*.usdc binary
+*.glb binary
+*.gz binary
+*.png binary
+*.jpg binary
+*.csv -text
+*.ipynb text eol=lf
+dist/** linguist-generated
+MoldCell.html linguist-generated
+matched.json linguist-generated
+study.json linguist-generated

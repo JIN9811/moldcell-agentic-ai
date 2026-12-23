@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite this software with the Git commit used in your experiment. Cite the original datasets separately as listed in SOURCES.md."
+title: "MoldCell: Agentic sorting of injection-molded parts"
+type: software
+authors:
+  - name: JIN9811
+repository-code: "https://github.com/JIN9811/moldcell-agentic-ai"
+date-released: "2026-12-24"
+keywords:
+  - multi-agent systems
+  - injection molding
+  - visual inspection
+  - tool calling
+  - industrial simulation

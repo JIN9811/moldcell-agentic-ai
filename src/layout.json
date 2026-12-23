@@ -1,0 +1,59 @@
+{
+  "units": "m",
+  "pick": [-0.096, -0.155],
+  "base": [0.45, 0.055],
+  "baseline": {
+    "outlet": [1.4, -5.59],
+    "turn": [-0.857, -0.155],
+    "rack": [-0.102, 0.32],
+    "pitch": 0.259
+  },
+  "compact": {
+    "outlet": [-0.096, -2.85],
+    "turn": [-0.096, -0.155],
+    "rack": [-0.14, 0.208],
+    "pitch": 0.259
+  },
+  "recipes": [
+    {
+      "id": "OK",
+      "label": "Pass",
+      "pressure": 120,
+      "speed": 80,
+      "pack": 60,
+      "temp": 240
+    },
+    {
+      "id": "SHORT",
+      "label": "Short shot",
+      "pressure": 88,
+      "speed": 80,
+      "pack": 60,
+      "temp": 240
+    },
+    {
+      "id": "FLASH",
+      "label": "Flash",
+      "pressure": 120,
+      "speed": 112,
+      "pack": 60,
+      "temp": 240
+    },
+    {
+      "id": "SINK",
+      "label": "Sink mark",
+      "pressure": 120,
+      "speed": 80,
+      "pack": 34,
+      "temp": 240
+    },
+    {
+      "id": "HOLD",
+      "label": "Multiple defects",
+      "pressure": 90,
+      "speed": 80,
+      "pack": 36,
+      "temp": 240
+    }
+  ]
+}

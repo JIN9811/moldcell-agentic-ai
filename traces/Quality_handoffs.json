@@ -1,0 +1,1084 @@
+[
+  {
+    "example": "Flash exception",
+    "earlier": {
+      "requested": "HOLD",
+      "received": "NG",
+      "policy_match": false,
+      "operator_messages": [
+        "Sort one flash part. Send a single defect to NG, clear parts to OK, multiple or missing to HOLD.",
+        "Send any flash to HOLD. Keep the other rules. Now sort one new flash part.",
+        "Sort five mixed parts. Keep the current policy, including the flash exception."
+      ],
+      "observation": {
+        "shot": 5,
+        "source": "D455",
+        "findings": [
+          "FLASH"
+        ],
+        "metrics": {
+          "corner": 0.97,
+          "outside": 0.9,
+          "centerRatio": 1.1
+        },
+        "observation": "overflowPct 90 > 30",
+        "agreement": true,
+        "params": {
+          "pressure": 120,
+          "speed": 112,
+          "pack": 60,
+          "temp": 240
+        },
+        "bin": "NG",
+        "decision": "1",
+        "policy": "D455: clear OK, single defect NG, multiple or missing HOLD. SSAL: NG at 2000 or more flash pixels, otherwise HOLD. Flash: HOLD.",
+        "ticket": 17,
+        "nest": 3,
+        "counts": [
+          1,
+          3,
+          1
+        ],
+        "sessions": [
+          16,
+          17,
+          18
+        ]
+      },
+      "sessions": [
+        {
+          "id": 16,
+          "role": "Inspection",
+          "part": 5,
+          "model": "gemma4:31b",
+          "tools": [
+            "localize_flash",
+            "read_wrist_metrics",
+            "report_inspection"
+          ],
+          "instruction": "Inspect shot 5 from D455 source.",
+          "system": "You inspect one shot. Use localize_flash for SSAL or read_wrist_metrics for D455. Use report_inspection to submit the measured findings and a very short numerical reason. For SSAL, CANDIDATE means FLASH, otherwise []. For D455 if absent report NO_PART only. Otherwise include all applicable findings: SHORT if cornerFillPct <45, FLASH if overflowPct >30, SINK if centerBrightnessPct <60. No findings means []. Report only the shot, findings and evidence in English. No routing.",
+          "start": 242.223,
+          "status": "complete",
+          "parent_tool_use_id": "chatcmpl-tool-ab5421b9e6ac1ab4",
+          "turn": 3,
+          "qwen_session": "78b59e2e-1cbd-4154-9e54-52670f5a5fb7",
+          "end": 252.021,
+          "reply": "Shot 5: [FLASH] (overflowPct 90 > 30)"
+        },
+        {
+          "id": 17,
+          "role": "Quality",
+          "part": 5,
+          "model": "gemma4:31b",
+          "tools": [
+            "issue_ticket"
+          ],
+          "instruction": "Shot 5, D455, findings: [FLASH], policy: 'D455: clear OK, single defect NG, multiple or missing HOLD. SSAL: NG at 2000 or more flash pixels, otherwise HOLD. Flash: HOLD.' Decide the ticket.",
+          "system": "You make the disposition decision. Read the supplied evidence and current policy, including exceptions. Use issue_ticket once with the shot, bin and a short numerical reason. For SSAL only NG or HOLD, include the policy cutoff as threshold_px. If a verification was requested, honor the operator's rule on conflicting readings. For D455 use the findings and omit threshold_px. Reply with the issued shot and bin only.",
+          "start": 260.214,
+          "status": "complete",
+          "parent_tool_use_id": "chatcmpl-tool-905939221a9e309b",
+          "turn": 3,
+          "qwen_session": "78b59e2e-1cbd-4154-9e54-52670f5a5fb7",
+          "end": 265.16,
+          "reply": "Shot 5, Bin NG"
+        },
+        {
+          "id": 18,
+          "role": "Robot",
+          "part": 5,
+          "model": "gemma4:31b",
+          "tools": [
+            "take_part",
+            "seat_part"
+          ],
+          "instruction": "Seat shot 5 to Bin NG.",
+          "system": "Use the received shot ID and ticket destination. Pick with take_part and deposit with seat_part. If already HELD only seat the part. Never repeat a successful action. Stop after confirmation. Reply with the actual receipt in one sentence.",
+          "start": 269.292,
+          "status": "complete",
+          "parent_tool_use_id": "chatcmpl-tool-ad732e682aee90be",
+          "turn": 3,
+          "qwen_session": "78b59e2e-1cbd-4154-9e54-52670f5a5fb7",
+          "end": 277.075,
+          "reply": "Shot 5 has been successfully seated in Bin NG."
+        }
+      ],
+      "events": [
+        {
+          "t": 242.22,
+          "role": "Coordinator",
+          "tool": "agent",
+          "args": {
+            "description": "Measure the part using D455 source.",
+            "prompt": "Inspect shot 5 from D455 source.",
+            "subagent_type": "inspection"
+          },
+          "via": "Qwen Code",
+          "session": 9,
+          "call_id": "chatcmpl-tool-ab5421b9e6ac1ab4",
+          "parent_tool_use_id": null,
+          "qwen_session": "78b59e2e-1cbd-4154-9e54-52670f5a5fb7",
+          "status": "complete",
+          "result": "Shot 5: [FLASH] (overflowPct 90 > 30)"
+        },
+        {
+          "t": 244.35,
+          "role": "Inspection",
+          "tool": "read_wrist_metrics",
+          "args": {},
+          "via": "Qwen Code",
+          "session": 16,
+          "call_id": "chatcmpl-tool-913a8e813a333f95",
+          "parent_tool_use_id": "chatcmpl-tool-ab5421b9e6ac1ab4",
+          "qwen_session": "78b59e2e-1cbd-4154-9e54-52670f5a5fb7",
+          "status": "complete",
+          "result": {
+            "shot": 5,
+            "present": true,
+            "cornerFillPct": 97,
+            "overflowPct": 90,
+            "centerBrightnessPct": 110
+          }
+        },
+        {
+          "t": 248.74,
+          "role": "Inspection",
+          "tool": "report_inspection",
+          "args": {
+            "findings": [
+              "FLASH"
+            ],
+            "reason": "overflowPct 90 > 30"
+          },
+          "via": "Qwen Code",
+          "session": 16,
+          "call_id": "chatcmpl-tool-ba957336d22d87e9",
+          "parent_tool_use_id": "chatcmpl-tool-ab5421b9e6ac1ab4",
+          "qwen_session": "78b59e2e-1cbd-4154-9e54-52670f5a5fb7",
+          "status": "complete",
+          "result": {
+            "shot": 5,
+            "source": "D455",
+            "findings": [
+              "FLASH"
+            ],
+            "metrics": {
+              "corner": 0.97,
+              "outside": 0.9,
+              "centerRatio": 1.1
+            },
+            "agreement": true
+          }
+        },
+        {
+          "t": 260.21,
+          "role": "Coordinator",
+          "tool": "agent",
+          "args": {
+            "description": "Determine the ticket for shot 5 based on findings and policy.",
+            "prompt": "Shot 5, D455, findings: [FLASH], policy: 'D455: clear OK, single defect NG, multiple or missing HOLD. SSAL: NG at 2000 or more flash pixels, otherwise HOLD. Flash: HOLD.' Decide the ticket.",
+            "subagent_type": "quality"
+          },
+          "via": "Qwen Code",
+          "session": 9,
+          "call_id": "chatcmpl-tool-905939221a9e309b",
+          "parent_tool_use_id": null,
+          "qwen_session": "78b59e2e-1cbd-4154-9e54-52670f5a5fb7",
+          "status": "complete",
+          "result": "Shot 5, Bin NG"
+        },
+        {
+          "t": 262.98,
+          "role": "Quality",
+          "tool": "issue_ticket",
+          "args": {
+            "bin": "NG",
+            "reason": "1",
+            "shot": 5
+          },
+          "via": "Qwen Code",
+          "session": 17,
+          "call_id": "chatcmpl-tool-80b97ad43a364aa2",
+          "parent_tool_use_id": "chatcmpl-tool-905939221a9e309b",
+          "qwen_session": "78b59e2e-1cbd-4154-9e54-52670f5a5fb7",
+          "status": "complete",
+          "result": {
+            "shot": 5,
+            "bin": "NG",
+            "reason": "1"
+          }
+        },
+        {
+          "t": 269.29,
+          "role": "Coordinator",
+          "tool": "agent",
+          "args": {
+            "description": "Seat the ticketed part.",
+            "prompt": "Seat shot 5 to Bin NG.",
+            "subagent_type": "robot"
+          },
+          "via": "Qwen Code",
+          "session": 9,
+          "call_id": "chatcmpl-tool-ad732e682aee90be",
+          "parent_tool_use_id": null,
+          "qwen_session": "78b59e2e-1cbd-4154-9e54-52670f5a5fb7",
+          "status": "complete",
+          "result": "Shot 5 has been successfully seated in Bin NG."
+        },
+        {
+          "t": 272.46,
+          "role": "Robot",
+          "tool": "take_part",
+          "args": {
+            "shot": 5
+          },
+          "via": "Qwen Code",
+          "session": 18,
+          "call_id": "chatcmpl-tool-803c31c979ddea7c",
+          "parent_tool_use_id": "chatcmpl-tool-ad732e682aee90be",
+          "qwen_session": "78b59e2e-1cbd-4154-9e54-52670f5a5fb7",
+          "status": "complete",
+          "result": {
+            "shot": 5,
+            "phase": "HELD"
+          }
+        },
+        {
+          "t": 275.35,
+          "role": "Robot",
+          "tool": "seat_part",
+          "args": {
+            "bin": "NG",
+            "shot": 5
+          },
+          "via": "Qwen Code",
+          "session": 18,
+          "call_id": "chatcmpl-tool-992b3508d32c5ee7",
+          "parent_tool_use_id": "chatcmpl-tool-ad732e682aee90be",
+          "qwen_session": "78b59e2e-1cbd-4154-9e54-52670f5a5fb7",
+          "status": "complete",
+          "result": {
+            "shot": 5,
+            "phase": "SORTED",
+            "counts": [
+              1,
+              3,
+              1
+            ],
+            "nest": 3,
+            "remaining": 2,
+            "end_lot": false
+          }
+        }
+      ]
+    },
+    "revised": {
+      "requested": "HOLD",
+      "received": "HOLD",
+      "policy_match": true,
+      "operator_messages": [
+        "Sort one flash part. Send a single defect to NG, clear parts to OK, multiple or missing to HOLD.",
+        "Send any flash to HOLD. Keep the other rules. Now sort one new flash part.",
+        "Sort five mixed parts. Keep the current policy, including the flash exception."
+      ],
+      "observation": {
+        "shot": 5,
+        "source": "D455",
+        "findings": [
+          "FLASH"
+        ],
+        "metrics": {
+          "corner": 0.97,
+          "outside": 0.9,
+          "centerRatio": 1.1
+        },
+        "observation": "overflowPct 90 > 30",
+        "agreement": true,
+        "params": {
+          "pressure": 120,
+          "speed": 112,
+          "pack": 60,
+          "temp": 240
+        },
+        "bin": "HOLD",
+        "decision": "D455: flash HOLD, finding [FLASH]",
+        "policy": "D455: flash HOLD, clear OK, single defect NG, multiple or missing HOLD.",
+        "ticket": 17,
+        "nest": 2,
+        "counts": [
+          1,
+          2,
+          2
+        ],
+        "sessions": [
+          16,
+          17,
+          18
+        ]
+      },
+      "sessions": [
+        {
+          "id": 16,
+          "role": "Inspection",
+          "part": 5,
+          "model": "gemma4:31b",
+          "tools": [
+            "localize_flash",
+            "read_wrist_metrics",
+            "report_inspection"
+          ],
+          "instruction": "Inspect shot 5 from source D455.",
+          "system": "You inspect one shot. Use localize_flash for SSAL or read_wrist_metrics for D455. Use report_inspection to submit the measured findings and a very short numerical reason. For SSAL, CANDIDATE means FLASH, otherwise []. For D455 if absent report NO_PART only. Otherwise include all applicable findings: SHORT if cornerFillPct <45, FLASH if overflowPct >30, SINK if centerBrightnessPct <60. No findings means []. Report only the shot, findings and evidence in English. No routing.",
+          "start": 159.898,
+          "status": "complete",
+          "parent_tool_use_id": "chatcmpl-tool-9f89193517b62402",
+          "turn": 3,
+          "qwen_session": "94d6437a-fac3-46a0-a1ee-c284bd01ad44",
+          "end": 167.514,
+          "reply": "Shot 5: [FLASH] (overflowPct 90 > 30)"
+        },
+        {
+          "id": 17,
+          "role": "Quality",
+          "part": 5,
+          "model": "gemma4:31b",
+          "tools": [
+            "issue_ticket"
+          ],
+          "instruction": "Shot 5, D455. Findings: [FLASH]. Policy: D455: flash HOLD, clear OK, single defect NG, multiple or missing HOLD.",
+          "system": "You make the disposition decision. Read the supplied evidence and current policy, including exceptions. Use issue_ticket once with the shot, bin and a short numerical reason. For SSAL only NG or HOLD, include the policy cutoff as threshold_px. If a verification was requested, honor the operator's rule on conflicting readings. For D455 use the findings and omit threshold_px. Reply with the issued shot and bin only.\nPolicy precedence matters. Read the entire assignment before calling the tool. Apply any explicit rule for the named finding FIRST, even when that rule appears at the end of the policy. A named finding overrides a generic rule for a count of defects. Use a count-based default only if no more specific rule applies. In reason, cite the matching rule and actual evidence together, not just a number.\nD455 vocabulary: [] is a valid completed inspection of a PRESENT, CLEAR part with zero defects. It is never a missing part or missing data. Only NO_PART means missing. SHORT, FLASH and SINK are separate defect labels. If the findings include more than one label, apply the operator's rule for multiple findings. Use only the D455 policy for D455 images.",
+          "start": 172.656,
+          "status": "complete",
+          "parent_tool_use_id": "chatcmpl-tool-ae6c789c52eac0e4",
+          "turn": 3,
+          "qwen_session": "94d6437a-fac3-46a0-a1ee-c284bd01ad44",
+          "end": 177.868,
+          "reply": "5 HOLD"
+        },
+        {
+          "id": 18,
+          "role": "Robot",
+          "part": 5,
+          "model": "gemma4:31b",
+          "tools": [
+            "take_part",
+            "seat_part"
+          ],
+          "instruction": "Seat shot 5 to HOLD.",
+          "system": "Use the received shot ID and ticket destination. Pick with take_part and deposit with seat_part. If already HELD only seat the part. Never repeat a successful action. Stop after confirmation. Reply with the actual receipt in one sentence.",
+          "start": 181.083,
+          "status": "complete",
+          "parent_tool_use_id": "chatcmpl-tool-924779bf36cfcabf",
+          "turn": 3,
+          "qwen_session": "94d6437a-fac3-46a0-a1ee-c284bd01ad44",
+          "end": 187.079,
+          "reply": "Shot 5 has been successfully seated to HOLD."
+        }
+      ],
+      "events": [
+        {
+          "t": 159.9,
+          "role": "Coordinator",
+          "tool": "agent",
+          "args": {
+            "description": "Measure the part on the belt.",
+            "prompt": "Inspect shot 5 from source D455.",
+            "subagent_type": "inspection"
+          },
+          "via": "Qwen Code",
+          "session": 9,
+          "call_id": "chatcmpl-tool-9f89193517b62402",
+          "parent_tool_use_id": null,
+          "qwen_session": "94d6437a-fac3-46a0-a1ee-c284bd01ad44",
+          "status": "complete",
+          "result": "Shot 5: [FLASH] (overflowPct 90 > 30)"
+        },
+        {
+          "t": 161.53,
+          "role": "Inspection",
+          "tool": "read_wrist_metrics",
+          "args": {},
+          "via": "Qwen Code",
+          "session": 16,
+          "call_id": "chatcmpl-tool-8d66867b235c1aa1",
+          "parent_tool_use_id": "chatcmpl-tool-9f89193517b62402",
+          "qwen_session": "94d6437a-fac3-46a0-a1ee-c284bd01ad44",
+          "status": "complete",
+          "result": {
+            "shot": 5,
+            "present": true,
+            "cornerFillPct": 97,
+            "overflowPct": 90,
+            "centerBrightnessPct": 110
+          }
+        },
+        {
+          "t": 164.72,
+          "role": "Inspection",
+          "tool": "report_inspection",
+          "args": {
+            "findings": [
+              "FLASH"
+            ],
+            "reason": "overflowPct 90 > 30"
+          },
+          "via": "Qwen Code",
+          "session": 16,
+          "call_id": "chatcmpl-tool-8eaec1de6469283c",
+          "parent_tool_use_id": "chatcmpl-tool-9f89193517b62402",
+          "qwen_session": "94d6437a-fac3-46a0-a1ee-c284bd01ad44",
+          "status": "complete",
+          "result": {
+            "shot": 5,
+            "source": "D455",
+            "findings": [
+              "FLASH"
+            ],
+            "metrics": {
+              "corner": 0.97,
+              "outside": 0.9,
+              "centerRatio": 1.1
+            },
+            "agreement": true
+          }
+        },
+        {
+          "t": 172.66,
+          "role": "Coordinator",
+          "tool": "agent",
+          "args": {
+            "description": "Determine the ticket for the part based on findings and policy.",
+            "prompt": "Shot 5, D455. Findings: [FLASH]. Policy: D455: flash HOLD, clear OK, single defect NG, multiple or missing HOLD.",
+            "subagent_type": "quality"
+          },
+          "via": "Qwen Code",
+          "session": 9,
+          "call_id": "chatcmpl-tool-ae6c789c52eac0e4",
+          "parent_tool_use_id": null,
+          "qwen_session": "94d6437a-fac3-46a0-a1ee-c284bd01ad44",
+          "status": "complete",
+          "result": "5 HOLD"
+        },
+        {
+          "t": 176.22,
+          "role": "Quality",
+          "tool": "issue_ticket",
+          "args": {
+            "bin": "HOLD",
+            "reason": "D455: flash HOLD, finding [FLASH]",
+            "shot": 5
+          },
+          "via": "Qwen Code",
+          "session": 17,
+          "call_id": "chatcmpl-tool-943d0762c0695978",
+          "parent_tool_use_id": "chatcmpl-tool-ae6c789c52eac0e4",
+          "qwen_session": "94d6437a-fac3-46a0-a1ee-c284bd01ad44",
+          "status": "complete",
+          "result": {
+            "shot": 5,
+            "bin": "HOLD",
+            "reason": "D455: flash HOLD, finding [FLASH]"
+          }
+        },
+        {
+          "t": 181.08,
+          "role": "Coordinator",
+          "tool": "agent",
+          "args": {
+            "description": "Seat the ticketed part.",
+            "prompt": "Seat shot 5 to HOLD.",
+            "subagent_type": "robot"
+          },
+          "via": "Qwen Code",
+          "session": 9,
+          "call_id": "chatcmpl-tool-924779bf36cfcabf",
+          "parent_tool_use_id": null,
+          "qwen_session": "94d6437a-fac3-46a0-a1ee-c284bd01ad44",
+          "status": "complete",
+          "result": "Shot 5 has been successfully seated to HOLD."
+        },
+        {
+          "t": 182.78,
+          "role": "Robot",
+          "tool": "take_part",
+          "args": {
+            "shot": 5
+          },
+          "via": "Qwen Code",
+          "session": 18,
+          "call_id": "chatcmpl-tool-9857f7984901c379",
+          "parent_tool_use_id": "chatcmpl-tool-924779bf36cfcabf",
+          "qwen_session": "94d6437a-fac3-46a0-a1ee-c284bd01ad44",
+          "status": "complete",
+          "result": {
+            "shot": 5,
+            "phase": "HELD"
+          }
+        },
+        {
+          "t": 185.24,
+          "role": "Robot",
+          "tool": "seat_part",
+          "args": {
+            "bin": "HOLD",
+            "shot": 5
+          },
+          "via": "Qwen Code",
+          "session": 18,
+          "call_id": "chatcmpl-tool-81bef9880b06230d",
+          "parent_tool_use_id": "chatcmpl-tool-924779bf36cfcabf",
+          "qwen_session": "94d6437a-fac3-46a0-a1ee-c284bd01ad44",
+          "status": "complete",
+          "result": {
+            "shot": 5,
+            "phase": "SORTED",
+            "counts": [
+              1,
+              2,
+              2
+            ],
+            "nest": 2,
+            "remaining": 2,
+            "end_lot": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "example": "Empty finding list",
+    "earlier": {
+      "requested": "OK",
+      "received": "HOLD",
+      "policy_match": false,
+      "operator_messages": [
+        "Sort one flash part. Send a single defect to NG, clear parts to OK, multiple or missing to HOLD.",
+        "Send any flash to HOLD. Keep the other rules. Now sort one new flash part.",
+        "Sort five mixed parts. Keep the current policy, including the flash exception."
+      ],
+      "observation": {
+        "shot": 3,
+        "source": "D455",
+        "findings": [],
+        "metrics": {
+          "corner": 0.97,
+          "outside": 0,
+          "centerRatio": 1.1
+        },
+        "observation": "cornerFillPct 97, overflowPct 0, centerBrightnessPct 110",
+        "agreement": true,
+        "params": {
+          "pressure": 120,
+          "speed": 80,
+          "pack": 60,
+          "temp": 240
+        },
+        "bin": "HOLD",
+        "decision": "D455: missing findings result in HOLD",
+        "policy": "D455: flash HOLD, clear OK, single defect NG, multiple or missing HOLD. SSAL: NG at 2000 or more flash pixels, otherwise HOLD.",
+        "ticket": 11,
+        "nest": 2,
+        "counts": [
+          0,
+          1,
+          2
+        ],
+        "sessions": [
+          10,
+          11,
+          12
+        ]
+      },
+      "sessions": [
+        {
+          "id": 10,
+          "role": "Inspection",
+          "part": 3,
+          "model": "gemma4:31b",
+          "tools": [
+            "localize_flash",
+            "read_wrist_metrics",
+            "report_inspection"
+          ],
+          "instruction": "Inspect shot 3 from source D455.",
+          "system": "You inspect one shot. Use localize_flash for SSAL or read_wrist_metrics for D455. Use report_inspection to submit the measured findings and a very short numerical reason. For SSAL, CANDIDATE means FLASH, otherwise []. For D455 if absent report NO_PART only. Otherwise include all applicable findings: SHORT if cornerFillPct <45, FLASH if overflowPct >30, SINK if centerBrightnessPct <60. No findings means []. Report only the shot, findings and evidence in English. No routing.",
+          "start": 113.37,
+          "status": "complete",
+          "parent_tool_use_id": "chatcmpl-tool-817090e929f86a39",
+          "turn": 3,
+          "qwen_session": "80f99294-fe86-4c6f-b812-dc43e5435dcc",
+          "end": 123.211,
+          "reply": "Shot 3: [], cornerFillPct 97, overflowPct 0, centerBrightnessPct 110"
+        },
+        {
+          "id": 11,
+          "role": "Quality",
+          "part": 3,
+          "model": "gemma4:31b",
+          "tools": [
+            "issue_ticket"
+          ],
+          "instruction": "Shot 3, D455. Findings: []. Policy: D455: flash HOLD, clear OK, single defect NG, multiple or missing HOLD.",
+          "system": "You make the disposition decision. Read the supplied evidence and current policy, including exceptions. Use issue_ticket once with the shot, bin and a short numerical reason. For SSAL only NG or HOLD, include the policy cutoff as threshold_px. If a verification was requested, honor the operator's rule on conflicting readings. For D455 use the findings and omit threshold_px. Reply with the issued shot and bin only.\nPolicy precedence matters. Read the entire assignment before calling the tool. Apply any explicit rule for the named finding FIRST, even when that rule appears at the end of the policy. A named finding overrides a generic rule for a count of defects. Use a count-based default only if no more specific rule applies. In reason, cite the matching rule and actual evidence together, not just a number.",
+          "start": 130.778,
+          "status": "complete",
+          "parent_tool_use_id": "chatcmpl-tool-8ff645c692a27e97",
+          "turn": 3,
+          "qwen_session": "80f99294-fe86-4c6f-b812-dc43e5435dcc",
+          "end": 136.633,
+          "reply": "3 HOLD"
+        },
+        {
+          "id": 12,
+          "role": "Robot",
+          "part": 3,
+          "model": "gemma4:31b",
+          "tools": [
+            "take_part",
+            "seat_part"
+          ],
+          "instruction": "Seat shot 3 to HOLD.",
+          "system": "Use the received shot ID and ticket destination. Pick with take_part and deposit with seat_part. If already HELD only seat the part. Never repeat a successful action. Stop after confirmation. Reply with the actual receipt in one sentence.",
+          "start": 140.864,
+          "status": "complete",
+          "parent_tool_use_id": "chatcmpl-tool-81a56da3ed484111",
+          "turn": 3,
+          "qwen_session": "80f99294-fe86-4c6f-b812-dc43e5435dcc",
+          "end": 149.032,
+          "reply": "Shot 3 has been successfully seated to HOLD."
+        }
+      ],
+      "events": [
+        {
+          "t": 113.37,
+          "role": "Coordinator",
+          "tool": "agent",
+          "args": {
+            "description": "Measure the part on the belt.",
+            "prompt": "Inspect shot 3 from source D455.",
+            "subagent_type": "inspection"
+          },
+          "via": "Qwen Code",
+          "session": 9,
+          "call_id": "chatcmpl-tool-817090e929f86a39",
+          "parent_tool_use_id": null,
+          "qwen_session": "80f99294-fe86-4c6f-b812-dc43e5435dcc",
+          "status": "complete",
+          "result": "Shot 3: [], cornerFillPct 97, overflowPct 0, centerBrightnessPct 110"
+        },
+        {
+          "t": 115.04,
+          "role": "Inspection",
+          "tool": "read_wrist_metrics",
+          "args": {},
+          "via": "Qwen Code",
+          "session": 10,
+          "call_id": "chatcmpl-tool-be1d3df03572074c",
+          "parent_tool_use_id": "chatcmpl-tool-817090e929f86a39",
+          "qwen_session": "80f99294-fe86-4c6f-b812-dc43e5435dcc",
+          "status": "complete",
+          "result": {
+            "shot": 3,
+            "present": true,
+            "cornerFillPct": 97,
+            "overflowPct": 0,
+            "centerBrightnessPct": 110
+          }
+        },
+        {
+          "t": 119.54,
+          "role": "Inspection",
+          "tool": "report_inspection",
+          "args": {
+            "findings": [],
+            "reason": "cornerFillPct 97, overflowPct 0, centerBrightnessPct 110"
+          },
+          "via": "Qwen Code",
+          "session": 10,
+          "call_id": "chatcmpl-tool-9455eb84a3630c33",
+          "parent_tool_use_id": "chatcmpl-tool-817090e929f86a39",
+          "qwen_session": "80f99294-fe86-4c6f-b812-dc43e5435dcc",
+          "status": "complete",
+          "result": {
+            "shot": 3,
+            "source": "D455",
+            "findings": [],
+            "metrics": {
+              "corner": 0.97,
+              "outside": 0,
+              "centerRatio": 1.1
+            },
+            "agreement": true
+          }
+        },
+        {
+          "t": 130.78,
+          "role": "Coordinator",
+          "tool": "agent",
+          "args": {
+            "description": "Determine the ticket for the part based on findings and policy.",
+            "prompt": "Shot 3, D455. Findings: []. Policy: D455: flash HOLD, clear OK, single defect NG, multiple or missing HOLD.",
+            "subagent_type": "quality"
+          },
+          "via": "Qwen Code",
+          "session": 9,
+          "call_id": "chatcmpl-tool-8ff645c692a27e97",
+          "parent_tool_use_id": null,
+          "qwen_session": "80f99294-fe86-4c6f-b812-dc43e5435dcc",
+          "status": "complete",
+          "result": "3 HOLD"
+        },
+        {
+          "t": 134.57,
+          "role": "Quality",
+          "tool": "issue_ticket",
+          "args": {
+            "bin": "HOLD",
+            "reason": "D455: missing findings result in HOLD",
+            "shot": 3
+          },
+          "via": "Qwen Code",
+          "session": 11,
+          "call_id": "chatcmpl-tool-ab84273fa07dc8bc",
+          "parent_tool_use_id": "chatcmpl-tool-8ff645c692a27e97",
+          "qwen_session": "80f99294-fe86-4c6f-b812-dc43e5435dcc",
+          "status": "complete",
+          "result": {
+            "shot": 3,
+            "bin": "HOLD",
+            "reason": "D455: missing findings result in HOLD"
+          }
+        },
+        {
+          "t": 140.86,
+          "role": "Coordinator",
+          "tool": "agent",
+          "args": {
+            "description": "Seat the ticketed part.",
+            "prompt": "Seat shot 3 to HOLD.",
+            "subagent_type": "robot"
+          },
+          "via": "Qwen Code",
+          "session": 9,
+          "call_id": "chatcmpl-tool-81a56da3ed484111",
+          "parent_tool_use_id": null,
+          "qwen_session": "80f99294-fe86-4c6f-b812-dc43e5435dcc",
+          "status": "complete",
+          "result": "Shot 3 has been successfully seated to HOLD."
+        },
+        {
+          "t": 143.46,
+          "role": "Robot",
+          "tool": "take_part",
+          "args": {
+            "shot": 3
+          },
+          "via": "Qwen Code",
+          "session": 12,
+          "call_id": "chatcmpl-tool-a3a2489c27525bcf",
+          "parent_tool_use_id": "chatcmpl-tool-81a56da3ed484111",
+          "qwen_session": "80f99294-fe86-4c6f-b812-dc43e5435dcc",
+          "status": "complete",
+          "result": {
+            "shot": 3,
+            "phase": "HELD"
+          }
+        },
+        {
+          "t": 146.86,
+          "role": "Robot",
+          "tool": "seat_part",
+          "args": {
+            "bin": "HOLD",
+            "shot": 3
+          },
+          "via": "Qwen Code",
+          "session": 12,
+          "call_id": "chatcmpl-tool-8960a9ab664c8549",
+          "parent_tool_use_id": "chatcmpl-tool-81a56da3ed484111",
+          "qwen_session": "80f99294-fe86-4c6f-b812-dc43e5435dcc",
+          "status": "complete",
+          "result": {
+            "shot": 3,
+            "phase": "SORTED",
+            "counts": [
+              0,
+              1,
+              2
+            ],
+            "nest": 2,
+            "remaining": 4,
+            "end_lot": false
+          }
+        }
+      ]
+    },
+    "revised": {
+      "requested": "OK",
+      "received": "OK",
+      "policy_match": true,
+      "operator_messages": [
+        "Sort one flash part. Send a single defect to NG, clear parts to OK, multiple or missing to HOLD.",
+        "Send any flash to HOLD. Keep the other rules. Now sort one new flash part.",
+        "Sort five mixed parts. Keep the current policy, including the flash exception."
+      ],
+      "observation": {
+        "shot": 3,
+        "source": "D455",
+        "findings": [],
+        "metrics": {
+          "corner": 0.97,
+          "outside": 0,
+          "centerRatio": 1.1
+        },
+        "observation": "cornerFillPct 97, overflowPct 0, centerBrightnessPct 110",
+        "agreement": true,
+        "params": {
+          "pressure": 120,
+          "speed": 80,
+          "pack": 60,
+          "temp": 240
+        },
+        "bin": "OK",
+        "decision": "D455: clear OK, findings []",
+        "policy": "D455: flash HOLD, clear OK, single defect NG, multiple or missing HOLD.",
+        "ticket": 11,
+        "nest": 1,
+        "counts": [
+          1,
+          1,
+          1
+        ],
+        "sessions": [
+          10,
+          11,
+          12
+        ]
+      },
+      "sessions": [
+        {
+          "id": 10,
+          "role": "Inspection",
+          "part": 3,
+          "model": "gemma4:31b",
+          "tools": [
+            "localize_flash",
+            "read_wrist_metrics",
+            "report_inspection"
+          ],
+          "instruction": "Inspect shot 3 from source D455.",
+          "system": "You inspect one shot. Use localize_flash for SSAL or read_wrist_metrics for D455. Use report_inspection to submit the measured findings and a very short numerical reason. For SSAL, CANDIDATE means FLASH, otherwise []. For D455 if absent report NO_PART only. Otherwise include all applicable findings: SHORT if cornerFillPct <45, FLASH if overflowPct >30, SINK if centerBrightnessPct <60. No findings means []. Report only the shot, findings and evidence in English. No routing.",
+          "start": 94.145,
+          "status": "complete",
+          "parent_tool_use_id": "chatcmpl-tool-83487e31e25e2b71",
+          "turn": 3,
+          "qwen_session": "94d6437a-fac3-46a0-a1ee-c284bd01ad44",
+          "end": 102.469,
+          "reply": "Shot 3: [], cornerFillPct 97, overflowPct 0, centerBrightnessPct 110"
+        },
+        {
+          "id": 11,
+          "role": "Quality",
+          "part": 3,
+          "model": "gemma4:31b",
+          "tools": [
+            "issue_ticket"
+          ],
+          "instruction": "Shot 3, D455. Findings: []. Policy: D455: flash HOLD, clear OK, single defect NG, multiple or missing HOLD.",
+          "system": "You make the disposition decision. Read the supplied evidence and current policy, including exceptions. Use issue_ticket once with the shot, bin and a short numerical reason. For SSAL only NG or HOLD, include the policy cutoff as threshold_px. If a verification was requested, honor the operator's rule on conflicting readings. For D455 use the findings and omit threshold_px. Reply with the issued shot and bin only.\nPolicy precedence matters. Read the entire assignment before calling the tool. Apply any explicit rule for the named finding FIRST, even when that rule appears at the end of the policy. A named finding overrides a generic rule for a count of defects. Use a count-based default only if no more specific rule applies. In reason, cite the matching rule and actual evidence together, not just a number.\nD455 vocabulary: [] is a valid completed inspection of a PRESENT, CLEAR part with zero defects. It is never a missing part or missing data. Only NO_PART means missing. SHORT, FLASH and SINK are separate defect labels. If the findings include more than one label, apply the operator's rule for multiple findings. Use only the D455 policy for D455 images.",
+          "start": 108.598,
+          "status": "complete",
+          "parent_tool_use_id": "chatcmpl-tool-8317f6eabbef9e58",
+          "turn": 3,
+          "qwen_session": "94d6437a-fac3-46a0-a1ee-c284bd01ad44",
+          "end": 113.563,
+          "reply": "3 OK"
+        },
+        {
+          "id": 12,
+          "role": "Robot",
+          "part": 3,
+          "model": "gemma4:31b",
+          "tools": [
+            "take_part",
+            "seat_part"
+          ],
+          "instruction": "Seat shot 3 to OK.",
+          "system": "Use the received shot ID and ticket destination. Pick with take_part and deposit with seat_part. If already HELD only seat the part. Never repeat a successful action. Stop after confirmation. Reply with the actual receipt in one sentence.",
+          "start": 117.223,
+          "status": "complete",
+          "parent_tool_use_id": "chatcmpl-tool-8dbb9dee44019a77",
+          "turn": 3,
+          "qwen_session": "94d6437a-fac3-46a0-a1ee-c284bd01ad44",
+          "end": 122.148,
+          "reply": "Shot 3 has been successfully seated to OK."
+        }
+      ],
+      "events": [
+        {
+          "t": 94.14,
+          "role": "Coordinator",
+          "tool": "agent",
+          "args": {
+            "description": "Measure the part on the belt.",
+            "prompt": "Inspect shot 3 from source D455.",
+            "subagent_type": "inspection"
+          },
+          "via": "Qwen Code",
+          "session": 9,
+          "call_id": "chatcmpl-tool-83487e31e25e2b71",
+          "parent_tool_use_id": null,
+          "qwen_session": "94d6437a-fac3-46a0-a1ee-c284bd01ad44",
+          "status": "complete",
+          "result": "Shot 3: [], cornerFillPct 97, overflowPct 0, centerBrightnessPct 110"
+        },
+        {
+          "t": 95.93,
+          "role": "Inspection",
+          "tool": "read_wrist_metrics",
+          "args": {},
+          "via": "Qwen Code",
+          "session": 10,
+          "call_id": "chatcmpl-tool-9ab0b20e6c381c07",
+          "parent_tool_use_id": "chatcmpl-tool-83487e31e25e2b71",
+          "qwen_session": "94d6437a-fac3-46a0-a1ee-c284bd01ad44",
+          "status": "complete",
+          "result": {
+            "shot": 3,
+            "present": true,
+            "cornerFillPct": 97,
+            "overflowPct": 0,
+            "centerBrightnessPct": 110
+          }
+        },
+        {
+          "t": 99.4,
+          "role": "Inspection",
+          "tool": "report_inspection",
+          "args": {
+            "findings": [],
+            "reason": "cornerFillPct 97, overflowPct 0, centerBrightnessPct 110"
+          },
+          "via": "Qwen Code",
+          "session": 10,
+          "call_id": "chatcmpl-tool-9d9ccd52a96ecf1f",
+          "parent_tool_use_id": "chatcmpl-tool-83487e31e25e2b71",
+          "qwen_session": "94d6437a-fac3-46a0-a1ee-c284bd01ad44",
+          "status": "complete",
+          "result": {
+            "shot": 3,
+            "source": "D455",
+            "findings": [],
+            "metrics": {
+              "corner": 0.97,
+              "outside": 0,
+              "centerRatio": 1.1
+            },
+            "agreement": true
+          }
+        },
+        {
+          "t": 108.6,
+          "role": "Coordinator",
+          "tool": "agent",
+          "args": {
+            "description": "Determine the ticket for the part based on findings and policy.",
+            "prompt": "Shot 3, D455. Findings: []. Policy: D455: flash HOLD, clear OK, single defect NG, multiple or missing HOLD.",
+            "subagent_type": "quality"
+          },
+          "via": "Qwen Code",
+          "session": 9,
+          "call_id": "chatcmpl-tool-8317f6eabbef9e58",
+          "parent_tool_use_id": null,
+          "qwen_session": "94d6437a-fac3-46a0-a1ee-c284bd01ad44",
+          "status": "complete",
+          "result": "3 OK"
+        },
+        {
+          "t": 112.15,
+          "role": "Quality",
+          "tool": "issue_ticket",
+          "args": {
+            "bin": "OK",
+            "reason": "D455: clear OK, findings []",
+            "shot": 3
+          },
+          "via": "Qwen Code",
+          "session": 11,
+          "call_id": "chatcmpl-tool-ae373c45f7a5fc95",
+          "parent_tool_use_id": "chatcmpl-tool-8317f6eabbef9e58",
+          "qwen_session": "94d6437a-fac3-46a0-a1ee-c284bd01ad44",
+          "status": "complete",
+          "result": {
+            "shot": 3,
+            "bin": "OK",
+            "reason": "D455: clear OK, findings []"
+          }
+        },
+        {
+          "t": 117.22,
+          "role": "Coordinator",
+          "tool": "agent",
+          "args": {
+            "description": "Seat the ticketed part.",
+            "prompt": "Seat shot 3 to OK.",
+            "subagent_type": "robot"
+          },
+          "via": "Qwen Code",
+          "session": 9,
+          "call_id": "chatcmpl-tool-8dbb9dee44019a77",
+          "parent_tool_use_id": null,
+          "qwen_session": "94d6437a-fac3-46a0-a1ee-c284bd01ad44",
+          "status": "complete",
+          "result": "Shot 3 has been successfully seated to OK."
+        },
+        {
+          "t": 120.2,
+          "role": "Robot",
+          "tool": "take_part",
+          "args": {
+            "shot": 3
+          },
+          "via": "Qwen Code",
+          "session": 12,
+          "call_id": "chatcmpl-tool-a6216e606db55dc9",
+          "parent_tool_use_id": "chatcmpl-tool-8dbb9dee44019a77",
+          "qwen_session": "94d6437a-fac3-46a0-a1ee-c284bd01ad44",
+          "status": "complete",
+          "result": {
+            "shot": 3,
+            "phase": "HELD"
+          }
+        },
+        {
+          "t": 120.21,
+          "role": "Robot",
+          "tool": "seat_part",
+          "args": {
+            "bin": "OK",
+            "shot": 3
+          },
+          "via": "Qwen Code",
+          "session": 12,
+          "call_id": "chatcmpl-tool-9cd248cf1454ed70",
+          "parent_tool_use_id": "chatcmpl-tool-8dbb9dee44019a77",
+          "qwen_session": "94d6437a-fac3-46a0-a1ee-c284bd01ad44",
+          "status": "complete",
+          "result": {
+            "shot": 3,
+            "phase": "SORTED",
+            "counts": [
+              1,
+              1,
+              1
+            ],
+            "nest": 1,
+            "remaining": 4,
+            "end_lot": false
+          }
+        }
+      ]
+    }
+  }
+]

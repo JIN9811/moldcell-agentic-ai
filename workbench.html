@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>MoldCell | Process monitor</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;height:100dvh;display:grid;background:#111416;grid-template-columns:100%;overflow:hidden}
+iframe{display:block;width:100%;height:100%;min-width:0;min-height:0;border:0}
+body:not(.split) #book,body:not(.split) #divider{display:none}
+.split{grid-template-columns:minmax(0,var(--width,57%)) 7px minmax(0,1fr)}
+#divider{background:#343a40;cursor:col-resize;display:grid;place-items:center;touch-action:none}
+#divider:before{content:"";width:3px;height:44px;background:#8392a0}#divider:hover:before{background:#398df5}
+.drag iframe{pointer-events:none}
+@media(max-width:880px){.split{grid-template-columns:100%;grid-template-rows:50% 4px minmax(0,1fr)}#divider{pointer-events:none}#divider:before{width:40px;height:2px}}
+</style>
+<iframe id="cell" allow="fullscreen" title="MoldCell"></iframe>
+<div id="divider" role="separator" tabindex="0" aria-label="Resize notebook"></div>
+<iframe id="book" title="JupyterLab"></iframe>
+<script>
+const cell=document.querySelector('#cell'), book=document.querySelector('#book'),divider=document.querySelector('#divider')
+const view = new URLSearchParams(location.search).get("view")
+cell.src='__CELL__/?workspace=1'+(view==='monitor'?'':view==='photo'?'&ssal=1':'&lesson=1')
+function toggleNotebook(on,photo=false){
+ if(on&&!book.getAttribute('src'))book.src=photo?'/doc/tree/SSAL_Workcell.ipynb':'/doc/tree/Agentic_AI.ipynb'
+ document.body.classList.toggle('split',on)
+ cell.contentWindow.postMessage({split:on},'__CELL__')
+}
+window.onmessage=e=>{
+ if(e.source!==cell.contentWindow||e.origin!=='__CELL__')return
+ if(e.data==='notebook'||e.data==='photo-notebook')toggleNotebook(!document.body.classList.contains('split'),e.data==='photo-notebook')
+ if(e.data==='sort-notebook'){if(!book.getAttribute('src'))book.src='/doc/tree/Sorting_Harness.ipynb'; toggleNotebook(!document.body.classList.contains('split'))}
+ if(e.data==='monitor')toggleNotebook(false)
+ if(e.data==='fullscreen')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+}
+function resize(v){document.body.style.setProperty('--width',Math.max(40,Math.min(v,70))+'%')}
+divider.onpointerdown=e=>{divider.setPointerCapture(e.pointerId);document.body.classList.add('drag')}
+divider.onpointermove=e=>{if(divider.hasPointerCapture(e.pointerId))resize(e.clientX*100/innerWidth)}
+divider.onlostpointercapture=()=>document.body.classList.remove('drag')
+divider.ondblclick=()=>resize(57)
+divider.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key))resize(divider.offsetLeft*100/innerWidth+(e.key=='ArrowLeft'?-3:3))}
+</script></html>

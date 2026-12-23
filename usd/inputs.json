@@ -1,0 +1,72 @@
+[
+  {
+    "file": "arm/base.dae",
+    "url": "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/d2d53bb3dd80ff343852c01464474fd2aee18453/meshes/ur5e/visual/base.dae",
+    "sha256": "c30e4d7228ef633dca2a02c26df2316741f6642cb6333e8289dba6e6d0b22819"
+  },
+  {
+    "file": "arm/forearm.dae",
+    "url": "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/d2d53bb3dd80ff343852c01464474fd2aee18453/meshes/ur5e/visual/forearm.dae",
+    "sha256": "04694bf57dac46e9b8bc7c30f2eec75a1bc762e1f1a879ea30c944f24cacbad8"
+  },
+  {
+    "file": "arm/shoulder.dae",
+    "url": "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/d2d53bb3dd80ff343852c01464474fd2aee18453/meshes/ur5e/visual/shoulder.dae",
+    "sha256": "c581bfa55b86061d9b99d315ed53817b6b693e6a500643bbf9bbb783322d585d"
+  },
+  {
+    "file": "arm/upperarm.dae",
+    "url": "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/d2d53bb3dd80ff343852c01464474fd2aee18453/meshes/ur5e/visual/upperarm.dae",
+    "sha256": "c040a05bb224f14cfab6aa6704d70cbb773ada940eca9a3e34e6ce486c4c4c29"
+  },
+  {
+    "file": "arm/wrist1.dae",
+    "url": "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/d2d53bb3dd80ff343852c01464474fd2aee18453/meshes/ur5e/visual/wrist1.dae",
+    "sha256": "a07a3d96d2540f9be12e4a07bcb8577d9f1e36005920c396a407804343a3b588"
+  },
+  {
+    "file": "arm/wrist2.dae",
+    "url": "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/d2d53bb3dd80ff343852c01464474fd2aee18453/meshes/ur5e/visual/wrist2.dae",
+    "sha256": "982fa42933c6f81629882ad7975e9ba5dac5d474a6b56694e233708376cf840e"
+  },
+  {
+    "file": "arm/wrist3.dae",
+    "url": "https://raw.githubusercontent.com/UniversalRobots/Universal_Robots_ROS2_Description/d2d53bb3dd80ff343852c01464474fd2aee18453/meshes/ur5e/visual/wrist3.dae",
+    "sha256": "7a7664ac4adcd53b0870fe6a2b8b975693d846dd4d07a5f44194c7d16f4890ba"
+  },
+  {
+    "file": "grip/robotiq_arg2f_85_base_link.dae",
+    "url": "https://raw.githubusercontent.com/ros-industrial/robotiq/45196f6558fe8ba9d89bc8a105396c68c3e7e892/robotiq_2f_85_gripper_visualization/meshes/visual/robotiq_arg2f_85_base_link.dae",
+    "sha256": "d03d6e7395b0aa11ae7954b2f04a0a650448547d5d4f367238098ccd848b3eb5"
+  },
+  {
+    "file": "grip/robotiq_arg2f_85_inner_finger.dae",
+    "url": "https://raw.githubusercontent.com/ros-industrial/robotiq/45196f6558fe8ba9d89bc8a105396c68c3e7e892/robotiq_2f_85_gripper_visualization/meshes/visual/robotiq_arg2f_85_inner_finger.dae",
+    "sha256": "3172e8fe000fda75b9b29b48cd8cad4011d184a6df23eb2c3adb6c1f5a4eae93"
+  },
+  {
+    "file": "grip/robotiq_arg2f_85_inner_knuckle.dae",
+    "url": "https://raw.githubusercontent.com/ros-industrial/robotiq/45196f6558fe8ba9d89bc8a105396c68c3e7e892/robotiq_2f_85_gripper_visualization/meshes/visual/robotiq_arg2f_85_inner_knuckle.dae",
+    "sha256": "19b12510eec739a1a4655ff633ce3f02ad3c2eda2cb8f451df900ddfa76c8f14"
+  },
+  {
+    "file": "grip/robotiq_arg2f_85_outer_finger.dae",
+    "url": "https://raw.githubusercontent.com/ros-industrial/robotiq/45196f6558fe8ba9d89bc8a105396c68c3e7e892/robotiq_2f_85_gripper_visualization/meshes/visual/robotiq_arg2f_85_outer_finger.dae",
+    "sha256": "32d842e51e0ddd25b3354af212131befa191c183cf4cdb61f82ecbe5c5276323"
+  },
+  {
+    "file": "grip/robotiq_arg2f_85_outer_knuckle.dae",
+    "url": "https://raw.githubusercontent.com/ros-industrial/robotiq/45196f6558fe8ba9d89bc8a105396c68c3e7e892/robotiq_2f_85_gripper_visualization/meshes/visual/robotiq_arg2f_85_outer_knuckle.dae",
+    "sha256": "f1cc5198c9f3b06979af07d2944034b32acbb6130df5396dc2c7253cb656f587"
+  },
+  {
+    "file": "grip/robotiq_arg2f_85_pad.dae",
+    "url": "https://raw.githubusercontent.com/ros-industrial/robotiq/45196f6558fe8ba9d89bc8a105396c68c3e7e892/robotiq_2f_85_gripper_visualization/meshes/visual/robotiq_arg2f_85_pad.dae",
+    "sha256": "0f1d5b8403fed489fb40b389e3d9ec27882db324d77d20cc84cf8bb8901fee80"
+  },
+  {
+    "file": "cam/d455.stl",
+    "url": "https://raw.githubusercontent.com/realsenseai/realsense-ros/960306819f45006ca3f903aa046bed32c509679a/realsense2_description/meshes/d455.stl",
+    "sha256": "47e8321db7cb42291810c69329ab10b601108d651dfcac28bfc12469fa142fa6"
+  }
+]

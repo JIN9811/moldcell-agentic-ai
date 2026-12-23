@@ -1,0 +1,369 @@
+.hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  container-type: size;
+  overflow: hidden;
+  --accent: #c4edff;
+  --dim: #dce7f1;
+}
+.hud .leads {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 1px 1.1px #071321bf);
+}
+.leads g {
+  color: var(--accent);
+}
+.leads path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+.leads circle {
+  stroke: currentColor;
+  fill: #071d2cbb;
+  stroke-width: 1.1;
+}
+.leads circle:last-child {
+  fill: currentColor;
+  stroke: none;
+}
+.hud .on {
+  --accent: #6ae3ff;
+}
+.hud .done {
+  --accent: #8ce7bb;
+}
+.anchor {
+  position: absolute;
+  visibility: hidden;
+  min-width: clamp(142px, 18cqw, 212px);
+  max-width: 34cqw;
+  left: 2.3%;
+  padding: 0.5em 0.8em 0.56em;
+  color: white;
+  background: #0d1823e8;
+  border-left: 2px solid var(--accent);
+  border-radius: 1px;
+  box-shadow: 0 2px 7px #0003;
+  font-size: clamp(12px, 1.55cqw, 18px);
+  line-height: 1.32;
+  transform: translateY(0);
+}
+.anchor > div {
+  display: flex;
+  align-items: center;
+  gap: 0.48em;
+}
+.anchor > div svg {
+  color: var(--accent);
+  width: 1.07em;
+  height: 1.07em;
+  flex: none;
+  stroke-width: 1.9;
+}
+.anchor > div svg:last-child {
+  margin-left: auto;
+}
+.anchor > span {
+  display: block;
+  margin-top: 0.22em;
+  font-size: 0.94em;
+  color: var(--dim);
+}
+.anchor.on {
+  background: #07364bf5;
+  box-shadow: inset 0 0 0 1px #6ae3ff9c;
+}
+.anchor.on b {
+  color: #9aebff;
+}
+.a0 {
+  top: 21%;
+}
+.a1 {
+  top: 42%;
+}
+.a2 {
+  left: auto;
+  right: 2.3%;
+  bottom: 5%;
+}
+.relay {
+  position: absolute;
+  top: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0b1724ed;
+  color: #f5f9ff;
+  padding: 0.48em 1em;
+  font-size: clamp(11.5px, 1.48cqw, 17px);
+  line-height: 1.4;
+  border: 1px solid #9ddcff78;
+  white-space: nowrap;
+  border-radius: 2px;
+}
+.views .hudbutton {
+  display: flex;
+  width: auto;
+  padding: 0 0.8em;
+  font-size: 0.92em;
+  gap: 0.45em;
+  color: #e5ecf6;
+}
+.views .hudbutton[aria-pressed] {
+  height: var(--ctl);
+  background: #171b20e8;
+}
+.views .hudbutton[aria-pressed='true'] {
+  border-color: #94d6f3;
+  color: #b2e4ff;
+}
+.views .hudbutton:hover:enabled {
+  background: #243344;
+}
+.views .hudbutton:after {
+  display: none;
+}
+@container (max-width:560px) {
+  .anchor {
+    font-size: 11.5px;
+    padding: 0.45em 0.58em;
+    min-width: 117px;
+    max-width: 37cqw;
+  }
+  .a0 {
+    top: 19%;
+  }
+  .a1 {
+    top: 42%;
+  }
+  .relay {
+    max-width: 98%;
+    font-size: 10.7px;
+    padding: 0.4em 0.5em;
+  }
+}
+@container (max-height:335px) {
+  .anchor {
+    font-size: 10.8px;
+    min-width: 112px;
+    padding: 0.28em 0.5em;
+  }
+  .a0 {
+    top: 21%;
+  }
+  .a1 {
+    top: 41%;
+  }
+  .anchor > div svg:last-child {
+    display: none;
+  }
+}
+@media (min-width: 630px) and (max-width: 1190px) {
+  .toolbar .select:nth-child(3) > div {
+    width: 11.4em;
+  }
+  .toolbar .select:nth-child(3) select {
+    padding-left: 0.56em;
+    padding-right: 1.6em;
+  }
+}
+
+.anchor q {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin-top: 0.35em;
+  color: #d9f4e8;
+  font-size: 0.93em;
+  line-height: 1.28;
+  overflow-wrap: anywhere;
+  max-width: 18em;
+}
+@container (max-height: 445px) {
+  .anchor q {
+    -webkit-line-clamp: 2;
+  }
+}
+@container (max-height: 350px) {
+  .anchor q {
+    -webkit-line-clamp: 1;
+  }
+}
+.a2 {
+  right: 1.4%;
+  min-width: 0;
+  width: min(21cqw, 210px);
+}
+@container (max-width: 690px) {
+  .a2 {
+    font-size: clamp(10px, 1.85cqw, 12px);
+    padding-inline: 0.42em;
+    width: 21.5cqw;
+    min-width: 0;
+  }
+  .a2 > div svg {
+    display: none;
+  }
+  .a2 > div {
+    gap: 0;
+  }
+  .a2 > span {
+    font-size: 0.94em;
+  }
+  .relay {
+    top: auto;
+    bottom: 1%;
+    left: 1%;
+    transform: none;
+    max-width: 44cqw;
+    white-space: normal;
+    text-align: left;
+  }
+}
+@container (max-width: 420px) {
+  .a2 {
+    width: 22cqw;
+    right: 0.8%;
+    font-size: 9.6px;
+  }
+  .a1 {
+    min-width: 0;
+    max-width: 32cqw;
+  }
+  .relay {
+    font-size: 9.7px;
+    line-height: 1.14;
+    padding: 3px 6px;
+  }
+}
+.anchor q,
+.anchor .evidence {
+  max-width: 15em;
+}
+.a0 {
+  top: 17%;
+}
+.a1 {
+  top: 43%;
+}
+@container (max-width: 600px) {
+  .a0 {
+    top: 18%;
+  }
+  .anchor q {
+    -webkit-line-clamp: 2;
+  }
+}
+@container (max-height: 345px) {
+  .a0 {
+    top: 18%;
+  }
+  .a1 {
+    top: 44%;
+  }
+  .anchor q,
+  .anchor .evidence {
+    -webkit-line-clamp: 1;
+    font-size: 9.5px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+  }
+}
+.planview {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+}
+.planview svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: #6de2f5;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  filter: drop-shadow(0 0 2px #000);
+}
+.datum,
+.planNote {
+  position: absolute;
+  background: #101a23f0;
+  white-space: nowrap;
+  padding: 0.42em 0.68em;
+  border: 1px solid #ffffff29;
+  border-radius: 2px;
+  color: #fff;
+  font-size: clamp(11px, 1.5cqw, 16px);
+}
+.datum b {
+  color: #80e6fb;
+  margin-right: 0.5em;
+  font-weight: 550;
+}
+.datum.left {
+  display: block;
+  transform: translate(calc(-100% - 6cqw), -50%);
+}
+.datum.right {
+  transform: translate(6cqw, -50%);
+}
+.datum:after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 6cqw;
+  border-top: 1.4px solid #a7eeff;
+  filter: drop-shadow(0 1px 1px #0a141f);
+}
+.datum.left:after {
+  left: 100%;
+}
+.datum.right:after {
+  right: 100%;
+}
+.datum:before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #85ebff;
+  outline: 1.5px solid #1d313e;
+  position: absolute;
+  top: calc(50% - 3px);
+}
+.datum.left:before {
+  left: calc(100% + 6cqw - 3px);
+}
+.datum.right:before {
+  right: calc(100% + 6cqw - 3px);
+}
+.planNote {
+  display: grid;
+  gap: 0.12em;
+  left: 2.3%;
+  top: 49%;
+  padding: 0.6em 0.84em;
+  border-left: 2px solid #a7eeff;
+}
+.planNote span {
+  font-size: 0.94em;
+  color: #d0deeb;
+}
+@container (max-width:660px) {
+  .planNote {
+    display: none;
+  }
+  .datum {
+    font-size: 10px;
+    padding: 0.3em 0.5em;
+  }
+}

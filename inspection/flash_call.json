@@ -1,0 +1,60 @@
+{
+  "model": "gemma4:31b",
+  "harness": "Qwen Code",
+  "call": "mcp__inspection__localize_flash",
+  "arguments": {
+    "frame_id": "95"
+  },
+  "reply": {
+    "source": "image",
+    "task": "flash_localization",
+    "grid": [
+      384,
+      288
+    ],
+    "regions_xywh": [
+      [
+        3,
+        163,
+        164,
+        31
+      ],
+      [
+        185,
+        180,
+        168,
+        53
+      ],
+      [
+        0,
+        175,
+        41,
+        6
+      ],
+      [
+        363,
+        240,
+        21,
+        21
+      ],
+      [
+        157,
+        180,
+        10,
+        2
+      ],
+      [
+        178,
+        180,
+        5,
+        2
+      ]
+    ],
+    "marked_pixels": 2653,
+    "status": "CANDIDATE",
+    "disposition": "UNASSESSED",
+    "input": "SSAL test photo",
+    "frame_id": "95",
+    "sha256": "f0f9f77e6749bb512be39dd6328bce5e8841392ead5d1d28a2e5e2be4600d156"
+  }
+}

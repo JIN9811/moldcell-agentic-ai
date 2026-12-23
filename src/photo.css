@@ -1,0 +1,253 @@
+.inspector.recorded {
+  container-type: inline-size;
+}
+.recorded header {
+  gap: 3px;
+  padding-inline: 12px;
+  white-space: nowrap;
+  flex: none;
+}
+.recorded header small {
+  font-weight: 400;
+  color: var(--muted);
+}
+.lens {
+  border: 0;
+  font-weight: 450;
+  border-radius: 2px;
+  height: 24px;
+  padding-inline: 0.62em;
+  background: none;
+  color: #b6bec7;
+  font-size: 0.94em;
+}
+.lens[aria-pressed='true'] {
+  background: #3d464f;
+  color: white;
+}
+.recorded .photosection,
+.recorded .partsection {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 135px;
+}
+.recorded .photosection {
+  flex: 1.33 1 0;
+  min-height: 160px;
+}
+.recorded .partsection:has(.lens:nth-child(2)[aria-pressed='true']) {
+  min-height: 0;
+  flex: none;
+}
+.photofield,
+.modelview {
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  background: #101215;
+  flex: auto;
+}
+.modelview {
+  background: radial-gradient(ellipse at 48% 40%, #414852, #181d23 84%);
+}
+.photofield img,
+.turntable {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: contain;
+}
+.turntable {
+  touch-action: none;
+  cursor: grab;
+}
+.turntable:active {
+  cursor: grabbing;
+}
+.modelview small,
+.keytag {
+  position: absolute;
+  left: 9px;
+  bottom: 7px;
+  display: flex;
+  align-items: center;
+  gap: 0.38em;
+  font: 11px Plex;
+  color: #e1e8ef;
+  pointer-events: none;
+}
+.modelview small svg {
+  width: 15px;
+}
+.keytag {
+  background: #101318d9;
+  padding: 3px 6px;
+  border-radius: 1px;
+}
+.keytag.Model:not(:only-of-type):before,
+.keytag.Label:before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: #fe5025;
+}
+.photofield:has(img + img) .Model:before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: #fe5025;
+}
+.keytag.Label:before {
+  background: #00c8ff;
+}
+.measurement {
+  padding: 0.58em var(--p);
+  border-block: 1px solid var(--line);
+  line-height: 1.67;
+}
+.measurement > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.measurement b {
+  color: #ff9671;
+}
+.measurement strong,
+.measurement b {
+  font: 1em Mono;
+}
+.measurement small,
+.measurement > div:first-child,
+.demoRule {
+  color: #b2bdc9;
+  font-size: 0.91em;
+}
+.demoRule {
+  padding: 0.45em var(--p);
+  border-top: 1px solid var(--hair);
+}
+.recorded .camera:not(.maxed) {
+  flex: 1 1 0;
+  min-height: 128px;
+}
+.recorded .camera:not(.maxed) > header {
+  display: none;
+}
+.recorded .camera.offstage,
+.recorded .matrix,
+.recorded > header {
+  display: none;
+}
+.recorded .totals {
+  height: clamp(46px, 7.6vh, 85px);
+}
+@container (max-width:310px) {
+  .recorded header {
+    padding-inline: 7px;
+    font-size: 11.5px;
+  }
+  .recorded .lens {
+    padding-inline: 4px;
+  }
+  .measurement,
+  .demoRule {
+    font-size: 11px;
+    padding-inline: 8px;
+  }
+  .measurement small {
+    display: none;
+  }
+}
+@media (max-width: 629px) {
+  .recorded .photosection,
+  .recorded .partsection {
+    min-height: 58vw;
+  }
+}
+.recorded button.lens {
+  padding-inline: 0.55em;
+}
+.methodLink {
+  color: #bcd6ee;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  line-height: inherit;
+  height: auto;
+}
+.methodLink:hover {
+  color: white;
+  text-decoration: underline;
+}
+.evidenceview {
+  padding: clamp(16px, 3vw, 54px);
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.4em;
+  align-items: center;
+}
+.plates,
+.evidencecols {
+  width: min(100%, 1600px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2vw;
+}
+.plates figure {
+  margin: 0;
+}
+.plates figure div {
+  aspect-ratio: 4/3;
+  position: relative;
+}
+.plates img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.plates figcaption {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.7em 0;
+  border-bottom: 1px solid var(--line);
+}
+.plates b {
+  font: 1em Mono;
+  color: #b5c8db;
+}
+.evidencecols h3 {
+  margin: 0;
+  font-size: 1.12em;
+  font-weight: 550;
+}
+.evidencecols p {
+  line-height: 1.6;
+  color: #c4ced8;
+}
+.evidencecols strong {
+  font: 1em Mono;
+  color: #98e1ee;
+}
+.caveat {
+  width: min(100%, 1600px);
+  line-height: 1.6;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 1em;
+}
+@media (max-width: 750px) {
+  .plates,
+  .evidencecols {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .recorded button.lens {
+    padding-inline: 4px;
+  }
+}
