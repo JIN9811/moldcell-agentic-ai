@@ -1,6 +1,6 @@
 # Reproduction notes · 재현 절차
 
-[English setup](../README.md) · [한국어 설치](../README.ko.md) · [Sources](../SOURCES.md)
+[English setup](../README.md) · [한국어 설치](../README.ko.md) · [Sources](sources.md)
 
 ## 1 · Environment / 환경
 
@@ -27,9 +27,9 @@ python -m jupyter nbconvert --to notebook --execute --output-dir=review Trace_Au
 | sorting_endpoint | Loopback provider, test credentials only / 로컬 테스트 키만 사용 |
 | records | Separate older intervention study, eight trials / 별도 공정변수 실험 8회 |
 
-The public reference commit includes executed analysis notebooks. The live sorting notebooks start without outputs. `Sorting_Harness_Executed.ipynb` is a historical snapshot. To change the model, use section 1 of the current live notebook. Old prompts and simulated wrist captures may differ.
+The public reference commit includes executed analysis notebooks. The live sorting notebooks start without outputs. [studies/Sorting_Harness_Executed.ipynb](../studies/Sorting_Harness_Executed.ipynb) is a historical snapshot. To change the model, use section 1 of the current live notebook. Old prompts and simulated wrist captures may differ.
 
-오프라인 분석 노트북에는 실행 결과가 저장되어 있다. 실시간 소팅 노트북은 출력 없이 배포한다. `Sorting_Harness_Executed.ipynb`는 이전 시점의 예시다. 모델 변경은 최신 실습 노트북의 1절에서 한다.
+오프라인 분석 노트북에는 실행 결과가 저장되어 있다. 실시간 소팅 노트북은 출력 없이 배포한다. [studies/Sorting_Harness_Executed.ipynb](../studies/Sorting_Harness_Executed.ipynb)는 이전 시점의 예시다. 모델 변경은 최신 실습 노트북의 1절에서 한다.
 
 ## 2 · Browser and motion / 웹 화면과 동작
 

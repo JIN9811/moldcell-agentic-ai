@@ -15,7 +15,7 @@ import {
   Link2,
 } from 'lucide-react'
 import { save } from './review.jsx'
-import archiveURL from '../study.json?url'
+import archiveURL from '../studies/study.json?url'
 import './agents.css'
 
 const policies = {

@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite this software with the Git commit used in your experiment. Cite the original datasets separately as listed in SOURCES.md."
+message: "Cite this software with the Git commit used in your experiment. Cite the original datasets separately as listed in docs/sources.md."
 title: "MoldCell: Agentic sorting of injection-molded parts"
 type: software
 authors:

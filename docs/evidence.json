@@ -24,7 +24,7 @@
     "sha256": "280a8c08078b6a0c1550cf426dd627e9c60bc06fbb13628ff3208904dd9a58d5"
   },
   {
-    "path": "docs/workcell.png",
+    "path": "docs/assets/workcell.png",
     "sha256": "cac86ab4a8942423d91e74826ba2eea13cfbd25f56bb944053ba47ab5e146ff5"
   },
   {
@@ -48,11 +48,11 @@
     "sha256": "5c003e4fe058c5c0fdc32f4354f14a76f6ca381657126c18eb4731d68d709adf"
   },
   {
-    "path": "matched.json",
+    "path": "studies/matched.json",
     "sha256": "a2f2533f5db43c5255ac4507be7ee27128bbc631331d2ac32f96eb2f0c49c64e"
   },
   {
-    "path": "protocol.json",
+    "path": "studies/protocol.json",
     "sha256": "906b9dd1ba0aaa070686f6577777c605a06f5b8a0814acfb737a85646a403c35"
   },
   {
@@ -116,7 +116,7 @@
     "sha256": "506ceb8a9f04b1543a31a3111ae9604b65c0360d46f7d01ea544dd8d1b579ea0"
   },
   {
-    "path": "study.json",
+    "path": "studies/study.json",
     "sha256": "674e2d21af4d3cf20f7349cc2b59e19f668713ffd08dbac4feb260564ac49059"
   },
   {

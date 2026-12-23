@@ -27,7 +27,7 @@ try {
       '--execute',
       '--ExecutePreprocessor.timeout=540',
       '--output-dir=' + dir,
-      'SSAL_Workcell.ipynb',
+      'studies/SSAL_Workcell.ipynb',
     ],
     { timeout: 650000 },
   )

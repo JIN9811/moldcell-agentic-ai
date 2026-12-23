@@ -26,27 +26,47 @@ Run sections 1–3 of [Trace Audit](../Trace_Audit.ipynb). Cover the human annot
 |---|---|
 | ![Part 20 photograph](../public/ssal/SSAL20.png) | ![Part 20 annotated flash](../public/ssal/SSAL20_ref.png) |
 
-Each tree casts a binary vote $h_t(x)$ at pixel $x$. The operator $C_8$ removes 8-connected components with fewer than eight pixels on the 384 × 288 grid. Let $P_k$ be the retained mask.
+### Measure the flash area
+
+At each pixel $x$, each of 40 trees casts a binary vote $h_t(x)$. Sum the votes to obtain $v(x)$. Retain pixels with at least $k$ votes and apply $C_8$, which removes 8-connected components smaller than eight pixels.
 
 $$
-P_k=C_8\left(\left\{x:\sum_{t=1}^{40} h_t(x)\ge k\right\}\right),\quad A_k=|P_k|,\quad m=A_{21}-\tau,\quad B_b=\mathbf{1}\{|m|\le b\}.
+v(x) = \sum_{t=1}^{40} h_t(x)
 $$
 
-The primary reading uses 21 votes, the sensitivity check 25. The policy assigns NG when the initial reading reaches the cutoff and a requested recheck also reaches it. All other photo outcomes go to HOLD. There is no OK outcome for this exercise.
-
 $$
-\mathbf{1}\{D_b=\mathrm{NG}\}=\mathbf{1}\{A_{21}\ge\tau\}\left[1-B_b+B_b\mathbf{1}\{A_{25}\ge\tau\}\right].
+P_k = C_8\big(\lbrace x \mid v(x) \ge k \rbrace\big)
 $$
 
-Use $\tau=2000$. The offline notebook computes $A_{25}$ for every image to expose the counterfactual. In the two actual traces only one shot requested the second reading.
+The area $A_k = |P_k|$ counts pixels on the 384 × 288 grid. Use 21 votes for the first reading and 25 for a stricter reading of the same image.
 
-| Part | First area | Margin | Strict area, calculated offline | 250 px | 100 px |
+### Decide when to request review
+
+Let $\tau$ denote the cutoff and $b$ the review half-width. The indicator $\mathbf{1}[E]$ equals 1 when the condition $E$ holds and 0 otherwise.
+
+$$
+m = A_{21} - \tau, \qquad B_b = \mathbf{1}[|m| \le b]
+$$
+
+### Predict the destination
+
+Write $s_k = \mathbf{1}[A_k \ge \tau]$. Without review, the initial reading decides. With review, both readings must reach the cutoff for NG. Every other photo outcome is HOLD. The photo exercise has no OK route.
+
+$$
+\mathbf{1}[D_b=\mathrm{NG}] = s_{21}(1-B_b+B_b s_{25})
+$$
+
+Fix the cutoff at 2,000 pixels. Across the two recorded runs, the only recheck was for Part 20 in the ±250 condition.
+
+| Part | 21 votes | Margin | 25 votes¹ | ±250 | ±100 |
 |---|---:|---:|---:|---|---|
 | 05 | 1,695 | −305 | 1,587 | HOLD | HOLD |
 | 10 | 2,815 | +815 | 2,527 | NG | NG |
 | 15 | 1,540 | −460 | 1,406 | HOLD | HOLD |
 | **20** | **2,180** | **+180** | **1,981** | **HOLD** | **NG** |
 | 25 | 954 | −1,046 | 775 | HOLD | HOLD |
+
+¹ Areas and margins are in grid pixels. The 25-vote area was computed offline for all five photographs.
 
 **Boundary test.** At $b=179$, Part 20 skips review. At $b=180$, equality triggers it. At $b=305$, Part 05 also receives review, yet its destination stays HOLD. This is a useful counterexample to the idea that an unchanged output implies an unchanged agent path. These three widths are calculations for the exercise.
 
@@ -82,10 +102,22 @@ This check requires complete five-photo sessions and the same coordinator text a
 
 ## 4 · Score three distinct outcomes
 
-For requested reviews $R$, observed reviews $V$, and $n=5$, calculate $q=1-|R\triangle V|/n$. Compute policy adherence independently by comparing the issued ticket $T_i$ with the comparator $D_i$. For each transfer compare cumulative count vectors $c$ ordered as OK, NG, HOLD.
+**Review selection.** Let $R$ be the requested review set and $V$ the set actually reviewed. The symmetric difference counts both missed and unnecessary reviews. Here $n=5$.
 
 $$
-q_T=\frac{1}{n}\sum_i\mathbf{1}\{T_i=D_i\},\qquad q_C=\frac{1}{n}\sum_i\mathbf{1}\{c_i-c_{i-1}=e_{T_i}\}.
+q = 1 - \frac{|R \triangle V|}{n}
+$$
+
+**Ticket accuracy against the policy.** Compare each ticket $T_i$ with the independently calculated destination $D_i$.
+
+$$
+q_T = \frac{1}{n}\sum_{i=1}^{n} \mathbf{1}[T_i=D_i]
+$$
+
+**Placement consistency.** Let $c_i$ be the cumulative counts after part $i$ in OK, NG, HOLD order. The unit vector $e_{T_i}$ has a 1 only in the ticketed position. Compare the observed increment with that vector.
+
+$$
+q_C = \frac{1}{n}\sum_{i=1}^{n} \mathbf{1}[c_i-c_{i-1}=e_{T_i}]
 $$
 
 The paired records give $q=q_T=q_C=1$ in both conditions. At 100 pixels, $R=V=\varnothing$. Sensitivity to a required review is undefined in that arm. At 250, only one part requires verification. Tool count changes from 45 to 47 because one additional delegation and one measurement are recorded. This is a call count, with no inference about token cost or latency.
@@ -118,4 +150,4 @@ In live sections 4–8, repeat a flash shot after giving the specific instructio
 3. **Measure failures.** Define the primary endpoint as a complete order with every required review and correct ticket. Count incomplete runs as failures. Record unwarranted movement, missed rechecks, time, calls and token usage separately.
 4. **Respect dependence.** Five repeated photos form five pairs, not ten independent specimens. Treat repeated model calls on one photo as technical repeats. Estimate uncertainty over independent lots, using a paired lot-level bootstrap only once enough lots exist. Do not infer superiority from the single archive pair.
 
-**Submission.** Provide two shift exports, a table of requested and observed reviews, the first differing parent call, ticket and receipt, and a brief argument for a simpler comparator. Identify one additional observation needed to evaluate real production quality. [Sources and limitations](../SOURCES.md)
+**Submission.** Provide two shift exports, a table of requested and observed reviews, the first differing parent call, ticket and receipt, and a brief argument for a simpler comparator. Identify one additional observation needed to evaluate real production quality. [Sources and limitations](sources.md)

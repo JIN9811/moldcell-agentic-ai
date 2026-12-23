@@ -15,7 +15,7 @@ try {
   )
   const proc = spawn(
     'python',
-    ['-u', 'evaluate.py', process.argv[2] || 'replication.json'],
+    ['-u', 'studies/evaluate.py', process.argv[2] || 'replication.json'],
     { stdio: 'inherit' },
   )
   const [code] = await once(proc, 'exit')

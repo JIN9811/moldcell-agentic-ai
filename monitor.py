@@ -343,7 +343,7 @@ def endpoints(url, rpc, clients):
         return JSONResponse({"id": rid})
 
     async def results(req):
-        name = {"pairs": "matched.json", "protocol": "protocol.json"}.get(
+        name = {"pairs": "studies/matched.json", "protocol": "studies/protocol.json"}.get(
             req.path_params["name"]
         )
         if not name or not (HERE / name).exists():

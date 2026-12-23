@@ -14,9 +14,9 @@ models = {
 }
 script = (
     "window.studyData="
-    + (here / "study.json").read_text(encoding="utf-8")
+    + (here / "studies" / "study.json").read_text(encoding="utf-8")
     + ";window.pairData="
-    + (here / "matched.json").read_text(encoding="utf-8")
+    + (here / "studies" / "matched.json").read_text(encoding="utf-8")
     + ";window.moldFiles="
     + json.dumps(models)
     + ";\n"

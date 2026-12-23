@@ -1,10 +1,10 @@
 # MoldCell · 다중 에이전트 하네스 기반 사출품 분류
 
-[English](README.md) · **한국어** · [실습 안내서](docs/tutorial.ko.md) · [검증 절차](docs/reproduce.md) · [데이터와 장비 출처](SOURCES.md)
+[English](README.md) · **한국어** · [실습 안내서](docs/tutorial.ko.md) · [검증 절차](docs/reproduce.md) · [데이터와 장비 출처](docs/sources.md)
 
 **에이전트는 언제 재검사를 요청해야 할까?** Part 20의 플래시 후보 면적은 2,180픽셀이다. 판정 기준은 2,000픽셀이다. 재검사 범위를 기준의 양쪽 250픽셀로 정하면 코디네이터가 검증 에이전트를 호출한다. 투표 기준을 높이면 측정값이 1,981픽셀로 내려간다. 두 결과가 기준의 양쪽에 놓여 품질 에이전트는 **HOLD**를 발행한다. 재검사 범위를 100픽셀로 좁힌 실행에서는 같은 사진이 **NG**로 분류됐다.
 
-[![공개판 실행 화면. 오른쪽 Harness에 재검사 위임과 두 측정값이 표시되고 왼쪽 HOLD 지그에 부품이 놓여 있다.](docs/workcell.png)](traces/Part20.json)
+[![공개판 실행 화면. 오른쪽 Harness에 재검사 위임과 두 측정값이 표시되고 왼쪽 HOLD 지그에 부품이 놓여 있다.](docs/assets/workcell.png)](traces/Part20.json)
 
 *공개판에서 사진 한 장을 실제로 처리한 화면이다. 이미지를 누르면 [해당 실행의 원시 기록](traces/Part20.json)이 열린다. 아래 다섯 장씩 비교한 기록은 별도 세션이다.*
 
@@ -15,7 +15,7 @@
 | 측정값을 재현하고 개별 호출의 위임자를 추적할 수 있는가? | [오프라인 분석 노트북](Trace_Audit.ko.ipynb) · [English](Trace_Audit.ipynb) | GitHub에서 결과 열람 또는 모델 없이 로컬 실행 |
 | 지시를 바꾸면 코디네이터가 호출하는 역할도 달라지는가? | [실시간 분류 노트북](Sorting_Harness.ko.ipynb) · [English](Sorting_Harness.ipynb) | Qwen Code, 도구 호출 지원 모델, WebGL 2 브라우저 |
 | 적재에 성공해도 판정이 틀릴 수 있는가? | [두 가지 실패 사례](docs/tutorial.ko.md#failure-cases) | 지시문, 판정표, 적재 결과 |
-| 실제 사출품에서 무엇을 측정했는가? | [검사 실험](inspection/README.md) · [데이터 출처](SOURCES.md) | 서로 다른 사진 자료와 생산 이력 |
+| 실제 사출품에서 무엇을 측정했는가? | [검사 실험](inspection/README.md) · [데이터 출처](docs/sources.md) | 서로 다른 사진 자료와 생산 이력 |
 
 ## 먼저 기록된 실험 재현하기
 
@@ -76,10 +76,23 @@ print(run["rows"][-1]["verification"], run["rows"][-1]["bin"])
 
 **해석 범위.** 동일한 사진 다섯 장 중 한 장의 목적지가 달라졌다. 단순 규칙도 열 건의 판정을 재현한다. 이 자료로 조건부 위임과 지시 준수 여부를 검토할 수 있지만, 다중 에이전트의 정확도가 더 높다고 결론 내릴 수는 없다. 사진 201장 모두에 플래시가 표시돼 있다. 실제 합격 이력 409건은 다른 제품의 생산 자료다. 실물 사출기, 카메라, 로봇은 연결하지 않았다.
 
+## 폴더 안내
+
+주 실습 노트북 네 개는 모두 저장소 최상위 폴더에 있다. 영어판과 한국어판의 실행 코드는 동일하다.
+
+| 폴더 | 내용 |
+|---|---|
+| [docs](docs) | 실습 안내서, 재현 절차, 장비와 데이터 출처 |
+| [agents](agents) · [traces](traces) | 역할별 지시문, 도구 권한과 실제 호출 기록 |
+| [inspection](inspection) · [usd](usd) | 영상 검사, 생산 이력과 설비 모델 |
+| [src](src) · [public](public) · [dist](dist) | 웹 소스, 정적 파일과 실행용 빌드 |
+| [studies](studies) | 보조 노트북, 대조 실험 자료와 재현 스크립트 |
+| [tests](tests) | 실행 기록, 브라우저와 시뮬레이션 검증 |
+
 ## 실험 자료와 인용
 
-- [실험 설계 및 실습](docs/tutorial.ko.md) · [구현 상세](REFERENCE.md) · [역할별 지시문](agents)
-- [재현성 검증](docs/reproduce.md) · [원자료와 라이선스](SOURCES.md) · [인용 정보](CITATION.cff)
+- [실험 설계 및 실습](docs/tutorial.ko.md) · [구현 상세](docs/reference.md) · [역할별 지시문](agents)
+- [재현성 검증](docs/reproduce.md) · [원자료와 라이선스](docs/sources.md) · [인용 정보](CITATION.cff)
 - [사출기](usd/IMM250.usdc) · [UR5e](usd/UR5e.usdc) · [2F-85](usd/2F85.usdc) · [D455](usd/D455.usdc) · [변환 코드](usd)
 
 연구 보고서에는 커밋, 모델 ID, 도구 버전, 지시문, 실행 ID와 원자료 출처를 기록한다. 교육용 임계값과 가상 공정 설정을 실제 설비의 합격 판정이나 제어에 적용하려면 별도 타당성 검증이 필요하다.

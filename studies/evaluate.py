@@ -1,6 +1,10 @@
 """Matched comparison of diagnosis policies; image inspection and actuation are held constant."""
 import asyncio, json, time, os, sys, copy
 from pathlib import Path
+
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from experiment import Experiment, CASES, NOMINAL, local_available, tools, cause
 from moldcell_lab import health
 

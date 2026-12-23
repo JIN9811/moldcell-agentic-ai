@@ -1,10 +1,10 @@
 # MoldCell · Agentic sorting of injection-molded parts
 
-**English** · [한국어](README.ko.md) · [Laboratory guide](docs/tutorial.md) · [실습 안내서](docs/tutorial.ko.md) · [Sources and attribution](SOURCES.md)
+**English** · [한국어](README.ko.md) · [Laboratory guide](docs/tutorial.md) · [실습 안내서](docs/tutorial.ko.md) · [Sources and attribution](docs/sources.md)
 
 **When should an inspection agent ask for a second measurement?** Part 20 has 2,180 candidate flash pixels. An operator sets a cutoff of 2,000. With a review band of 250 pixels, the coordinator asks a verifier to remeasure the photograph. A stricter vote yields 1,981 pixels. Quality sends the part to **HOLD**. Narrow the band to 100 and the same photograph goes to **NG** in the paired archive.
 
-[![Part 20 in the actual web workcell. The Harness panel shows the verifier, both measurements and the HOLD deposit.](docs/workcell.png)](traces/Part20.json)
+[![Part 20 in the actual web workcell. The Harness panel shows the verifier, both measurements and the HOLD deposit.](docs/assets/workcell.png)](traces/Part20.json)
 
 *One live run of the public build. Select the image for its [native call record](traces/Part20.json). The five-part experiments below are separate sessions.*
 
@@ -15,7 +15,7 @@
 | Can I reproduce the measurement and identify the parent of every tool call? | [Trace audit](Trace_Audit.ipynb) · [한국어](Trace_Audit.ko.ipynb) | Read saved results on GitHub or run locally without a model |
 | Does the coordinator respond to a change in policy? | [Live sorting](Sorting_Harness.ipynb) · [한국어](Sorting_Harness.ko.ipynb) | Qwen Code, a tool-capable model, a WebGL 2 browser |
 | Could a correct deposit hide a wrong decision? | [Two observed failures](docs/tutorial.md#failure-cases) | Archived instructions and receipts |
-| What was measured on real parts? | [Inspection study](inspection/README.md) · [Data provenance](SOURCES.md) | Separate image and production datasets |
+| What was measured on real parts? | [Inspection study](inspection/README.md) · [Data provenance](docs/sources.md) | Separate image and production datasets |
 
 ## Reproduce the archived result
 
@@ -74,10 +74,23 @@ A [Qwen Code coordinator](agents/coordinator.md) chooses a native `agent` call, 
 
 **Interpretation.** One paired destination changes. A simple rule reproduces the ten tickets. The evidence supports a claim about conditional delegation and instruction following. It cannot establish a multi-agent accuracy advantage. The 201 annotated photographs all contain flash. The 409 passing production cycles concern another component. No physical press, camera or robot was connected.
 
+## Repository map
+
+The four main notebooks stay at the repository root. Both languages use identical executable cells.
+
+| Directory | Contents |
+|---|---|
+| [docs](docs) | Lab guides, reproducibility checks, equipment and dataset provenance |
+| [agents](agents) · [traces](traces) | Role prompts, tool permissions and recorded runs |
+| [inspection](inspection) · [usd](usd) | Image analysis, production measurements and equipment models |
+| [src](src) · [public](public) · [dist](dist) | Web source, assets and the prebuilt application |
+| [studies](studies) | Supplementary notebooks, matched trials and replication scripts |
+| [tests](tests) | Evidence checks, browser tests and simulation tests |
+
 ## Reuse and verify
 
-- [Methods and exercises](docs/tutorial.md) · [Full implementation reference](REFERENCE.md) · [Role definitions](agents)
-- [Reproduction checks](docs/reproduce.md) · [Data, assets and notices](SOURCES.md) · [Citation metadata](CITATION.cff)
+- [Methods and exercises](docs/tutorial.md) · [Full implementation reference](docs/reference.md) · [Role definitions](agents)
+- [Reproduction checks](docs/reproduce.md) · [Data, assets and notices](docs/sources.md) · [Citation metadata](CITATION.cff)
 - [Press](usd/IMM250.usdc) · [UR5e](usd/UR5e.usdc) · [2F-85](usd/2F85.usdc) · [D455](usd/D455.usdc) · [Conversion scripts](usd)
 
 For a report, cite the commit, model ID, tool version, exact instructions, archived or live run IDs, and the original datasets. Classroom thresholds and virtual process settings have no validated acceptance or control authority on production equipment.
