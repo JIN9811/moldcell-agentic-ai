@@ -6,7 +6,7 @@ from pathlib import Path
 from collections import Counter
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "lab"))
 from specimens import FRAMES, inspect_photo, ASSETS
 from inspection.flash import locate
 import cv2 as cv
@@ -98,7 +98,7 @@ def audit(path, band):
 
 if __name__ == "__main__":
     files = [Path(x) for x in sys.argv[1:]] or [
-        ROOT / f"traces/Qwen_Sorting_{i}.json" for i in (250, 100)
+        ROOT / f"notebooks/traces/Qwen_Sorting_{i}.json" for i in (250, 100)
     ]
     first, second = (audit(p, b) for p, b in zip(files, (250, 100), strict=True))
     assert first["qwen_session"] != second["qwen_session"]

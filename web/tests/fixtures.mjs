@@ -1,5 +1,4 @@
 import { chromium } from 'playwright-core'
-import { pathToFileURL } from 'node:url'
 import { mkdir } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 const dir = process.env.EVIDENCE || 'review'
@@ -18,7 +17,7 @@ const run = () =>
 const errors = []
 page.on('pageerror', (e) => errors.push(e.message))
 try {
-  await page.goto(pathToFileURL('MoldCell.html').href + '?batch=1')
+  await page.goto(new URL('../MoldCell.html?batch=1', import.meta.url).href)
   await page.waitForSelector('canvas[data-triangles]')
   const destination = page.locator('.leads g').last()
   assert.ok(!(await destination.isVisible()))

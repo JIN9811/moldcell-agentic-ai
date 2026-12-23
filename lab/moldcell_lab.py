@@ -23,7 +23,7 @@ import qwen_cell
 
 ROOT = Path(__file__).resolve().parent
 URL = qwen_cell.URL
-GEOMETRY = json.loads((ROOT / "src/layout.json").read_text(encoding="utf-8"))
+GEOMETRY = json.loads((ROOT.parent / "web/src/layout.json").read_text(encoding="utf-8"))
 RECIPES = {r["id"]: r for r in GEOMETRY["recipes"]}
 TYPES = list(RECIPES)
 BINS = ("OK", "NG", "HOLD")
@@ -78,7 +78,7 @@ async def start_server():
             break
     stop_server()
     raise RuntimeError(
-        "Server startup failed. Check dependencies and port with python server.py."
+        "Server startup failed. Check dependencies and port with python lab/server.py."
     )
 
 

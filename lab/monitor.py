@@ -5,7 +5,7 @@ from pathlib import Path
 from starlette.responses import JSONResponse, FileResponse
 from starlette.routing import Route
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1]
 
 
 def transport_command(text):
@@ -343,12 +343,13 @@ def endpoints(url, rpc, clients):
         return JSONResponse({"id": rid})
 
     async def results(req):
-        name = {"pairs": "studies/matched.json", "protocol": "studies/protocol.json"}.get(
+        name = {"pairs": "matched.json", "protocol": "protocol.json"}.get(
             req.path_params["name"]
         )
-        if not name or not (HERE / name).exists():
+        archive = HERE / "notebooks" / "studies"
+        if not name or not (archive / name).exists():
             return JSONResponse({"error": "No saved evaluation."}, status_code=404)
-        return FileResponse(HERE / name, media_type="application/json")
+        return FileResponse(archive / name, media_type="application/json")
 
     return [
         Route("/api/config", info),

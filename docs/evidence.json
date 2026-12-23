@@ -1,26 +1,26 @@
 [
   {
-    "path": "agents/coordinator.md",
+    "path": "lab/agents/coordinator.md",
     "sha256": "c501ca0931efafc109650aa1877e26be5f13a2f3fef0a1edf2e9d80ce0a2177e"
   },
   {
-    "path": "agents/inspection.md",
+    "path": "lab/agents/inspection.md",
     "sha256": "51b827efcb4d677eaa20ed9796a0ad13f65271d1ff42e73c5009fdc9c7a11a7d"
   },
   {
-    "path": "agents/process.md",
+    "path": "lab/agents/process.md",
     "sha256": "df5643d6c74f32e64fabbcba2e1efeacc773d64839862f5872d4496cbc7c1124"
   },
   {
-    "path": "agents/quality.md",
+    "path": "lab/agents/quality.md",
     "sha256": "90cc2cffbf38e59c3a776ccc07d61df3d7d3967bed365c5d6df68526b1956d1a"
   },
   {
-    "path": "agents/robot.md",
+    "path": "lab/agents/robot.md",
     "sha256": "f10d2a874481ea7b52fbb4f4658c412104e5e9b63bb6553d8a527f699c680e35"
   },
   {
-    "path": "agents/verifier.md",
+    "path": "lab/agents/verifier.md",
     "sha256": "280a8c08078b6a0c1550cf426dd627e9c60bc06fbb13628ff3208904dd9a58d5"
   },
   {
@@ -28,131 +28,131 @@
     "sha256": "cac86ab4a8942423d91e74826ba2eea13cfbd25f56bb944053ba47ab5e146ff5"
   },
   {
-    "path": "inspection/cycles.csv",
+    "path": "lab/inspection/cycles.csv",
     "sha256": "f5d5333a381cde7c176d20d5aa9e25c8b5b10749f8f13f23f5ca3216c8f5f4c9"
   },
   {
-    "path": "inspection/flash.xml.gz",
+    "path": "lab/inspection/flash.xml.gz",
     "sha256": "e8d2fc54446d13a7bf4efc151dd56ccb1c87f5ac9a7d9c29f76a6f8e3ab0ff5f"
   },
   {
-    "path": "inspection/flash_holdout.csv",
+    "path": "lab/inspection/flash_holdout.csv",
     "sha256": "c1bd6c039192cda1f6e38ae998e8f4904446f3663eba231531eac5254bb14905"
   },
   {
-    "path": "inspection/held_out.csv",
+    "path": "lab/inspection/held_out.csv",
     "sha256": "d8ca7a1829e3f1c65dcd43df2e0be3907577ceec4ba2d6449abe6e042e3e0835"
   },
   {
-    "path": "inspection/ssal_inventory.csv",
+    "path": "lab/inspection/ssal_inventory.csv",
     "sha256": "5c003e4fe058c5c0fdc32f4354f14a76f6ca381657126c18eb4731d68d709adf"
   },
   {
-    "path": "studies/matched.json",
+    "path": "notebooks/studies/matched.json",
     "sha256": "a2f2533f5db43c5255ac4507be7ee27128bbc631331d2ac32f96eb2f0c49c64e"
   },
   {
-    "path": "studies/protocol.json",
+    "path": "notebooks/studies/protocol.json",
     "sha256": "906b9dd1ba0aaa070686f6577777c605a06f5b8a0814acfb737a85646a403c35"
   },
   {
-    "path": "public/models/arm.glb",
+    "path": "web/public/models/arm.glb",
     "sha256": "4121de2c77e986731df21308823cde35e4a4389a51bc32c0e2fb47999e3d696d"
   },
   {
-    "path": "public/models/grip.glb",
+    "path": "web/public/models/grip.glb",
     "sha256": "fdc3bc552a76a004beb3880431c4e4b3444a0b2119b3b58e2200c7a8490cb823"
   },
   {
-    "path": "public/models/imm.glb",
+    "path": "web/public/models/imm.glb",
     "sha256": "385390d98e86b39210f96ab8e9e4332593a50c771055dfef67a53f1d5cea4c72"
   },
   {
-    "path": "public/models/vision.glb",
+    "path": "web/public/models/vision.glb",
     "sha256": "8a678ae7dd410f5357aa35d1240cb47eeef04850624b1a9579424df3122f82c1"
   },
   {
-    "path": "public/ssal/SSAL05.png",
+    "path": "web/public/ssal/SSAL05.png",
     "sha256": "7ebd526897bcacaa5936128928554756d8b00182c136c3de05edfc3509f7879d"
   },
   {
-    "path": "public/ssal/SSAL05_ref.png",
+    "path": "web/public/ssal/SSAL05_ref.png",
     "sha256": "32b7c557c311b12a5583851862090912a98d2ff8e51ad85a3d5f0fb31d13d34c"
   },
   {
-    "path": "public/ssal/SSAL10.png",
+    "path": "web/public/ssal/SSAL10.png",
     "sha256": "fd9e3e4d77883ee0bc9484129d9859f1280c31c1cb740a4276d43cb9a7138ae9"
   },
   {
-    "path": "public/ssal/SSAL10_ref.png",
+    "path": "web/public/ssal/SSAL10_ref.png",
     "sha256": "782f33e629d3e02b3b177da567b4daeab5af671d3e51e41616b76d0512156091"
   },
   {
-    "path": "public/ssal/SSAL15.png",
+    "path": "web/public/ssal/SSAL15.png",
     "sha256": "71ec3f268b961a79b96a873aeac82a9465a553e69c02bd71be27b9ab0f125558"
   },
   {
-    "path": "public/ssal/SSAL15_ref.png",
+    "path": "web/public/ssal/SSAL15_ref.png",
     "sha256": "91c91a7b936b36e168ae7501f81761b939f9c1fdb897ccf487768a9fda590712"
   },
   {
-    "path": "public/ssal/SSAL20.png",
+    "path": "web/public/ssal/SSAL20.png",
     "sha256": "7977c945c60b5f73ae062a1314d0534602519e42f55c9d112b6eae078eb3b0fd"
   },
   {
-    "path": "public/ssal/SSAL20_ref.png",
+    "path": "web/public/ssal/SSAL20_ref.png",
     "sha256": "116f636bf18e347cd4a12199286cb8ad25d6cb5a8e736094c49ac8c6f616b118"
   },
   {
-    "path": "public/ssal/SSAL25.png",
+    "path": "web/public/ssal/SSAL25.png",
     "sha256": "5354ea09911452671902b414c4611c4bb7900f191552eb6606921e326a6d49b1"
   },
   {
-    "path": "public/ssal/SSAL25_ref.png",
+    "path": "web/public/ssal/SSAL25_ref.png",
     "sha256": "22a5ef1e95925f1d79f02844582e5b634810ec9662a0d25edfafa2b0dcff430e"
   },
   {
-    "path": "src/profiles.json",
+    "path": "web/src/profiles.json",
     "sha256": "506ceb8a9f04b1543a31a3111ae9604b65c0360d46f7d01ea544dd8d1b579ea0"
   },
   {
-    "path": "studies/study.json",
+    "path": "notebooks/studies/study.json",
     "sha256": "674e2d21af4d3cf20f7349cc2b59e19f668713ffd08dbac4feb260564ac49059"
   },
   {
-    "path": "traces/Part20.json",
+    "path": "notebooks/traces/Part20.json",
     "sha256": "a43125ab3cf56ba01f2c4b3bddcc11f416f2934dc50c34aa2f2dc96b64134cf2"
   },
   {
-    "path": "traces/Quality_handoffs.json",
+    "path": "notebooks/traces/Quality_handoffs.json",
     "sha256": "12aecee318245797296432c76752bcda9dfbf4b5cd15eea48cf4ac63ebe93a9a"
   },
   {
-    "path": "traces/Qwen_Sorting_100.json",
+    "path": "notebooks/traces/Qwen_Sorting_100.json",
     "sha256": "e54e512ede0bb8c88bbf62af1c064100e456e68249ce8127545a629ff219daa3"
   },
   {
-    "path": "traces/Qwen_Sorting_250.json",
+    "path": "notebooks/traces/Qwen_Sorting_250.json",
     "sha256": "7bc36072d88dded47e3956cf9807fed3ffd7295b3d75a43158da90100d4625c4"
   },
   {
-    "path": "usd/2F85.usdc",
+    "path": "web/usd/2F85.usdc",
     "sha256": "9ee626691f9d8d523444947a9a4e0cd8dd6a14bc2dac8e1d12b1ebbb6ea1b5e1"
   },
   {
-    "path": "usd/D455.usdc",
+    "path": "web/usd/D455.usdc",
     "sha256": "e6943ac1e61f161b34fce2858dae777d87c854bc98c400db48ee971e8ac49521"
   },
   {
-    "path": "usd/IMM250.usdc",
+    "path": "web/usd/IMM250.usdc",
     "sha256": "5323719639edc6598b1bf85ffb7311a46737c6a23e9752081e24e46b3cfa93e2"
   },
   {
-    "path": "usd/UR5e.usdc",
+    "path": "web/usd/UR5e.usdc",
     "sha256": "c0edfdb3f6af8edbbd8ad1cbb6e1a0586df07ca701b76db0ec37a5b874640744"
   },
   {
-    "path": "usd/imm.glb",
+    "path": "web/usd/imm.glb",
     "sha256": "7b0f80338f4ee3b5d3f968dd15996a9329be2735efd9897f08d9cb02dbf2811f"
   }
 ]

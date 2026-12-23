@@ -1,6 +1,6 @@
 # When should the coordinator request a second inspection?
 
-[한국어](tutorial.ko.md) · [Setup](../README.md) · [Offline notebook](../Trace_Audit.ipynb) · [Live notebook](../Sorting_Harness.ipynb) · [Verification](reproduce.md)
+[한국어](tutorial.ko.md) · [Setup](../README.md) · [Offline notebook](../notebooks/Trace_Audit.ipynb) · [Live notebook](../notebooks/Sorting_Harness.ipynb) · [Verification](reproduce.md)
 
 **Research question.** With the images and detector held fixed, does an operator's review instruction change the coordinator's choice of specialist, the evidence supplied to Quality and the destination the robot visits?
 
@@ -16,15 +16,15 @@
 | Quality | Report, policy, optional verification and shot ID | Which destination and reason did Quality pass to `issue_ticket`? |
 | Robot | Simulated motion and state readback | Do the commanded bin, shot and increment agree with the ticket? |
 
-[Coordinator instructions](../agents/coordinator.md) explicitly direct the model to use the review flag. [Python computes the flag](../team.py). The model chooses and parameterizes native calls inside that contract. The [adapter](../native_qwen.py) restricts tools and supplies role-specific evidence. Different prompts, contexts and permissions define the specialists. They share a model. This is a hierarchical, serial delegation experiment. It provides no evidence of independent training or parallel execution.
+[Coordinator instructions](../lab/agents/coordinator.md) explicitly direct the model to use the review flag. [Python computes the flag](../lab/team.py). The model chooses and parameterizes native calls inside that contract. The [adapter](../lab/native_qwen.py) restricts tools and supplies role-specific evidence. Different prompts, contexts and permissions define the specialists. They share a model. This is a hierarchical, serial delegation experiment. It provides no evidence of independent training or parallel execution.
 
 ## 2 · Start from pixels
 
-Run sections 1–3 of [Trace Audit](../Trace_Audit.ipynb). Cover the human annotation when predicting the outcome.
+Run sections 1–3 of [Trace Audit](../notebooks/Trace_Audit.ipynb). Cover the human annotation when predicting the outcome.
 
 | Detector input | Human mask, evaluation only |
 |---|---|
-| ![Part 20 photograph](../public/ssal/SSAL20.png) | ![Part 20 annotated flash](../public/ssal/SSAL20_ref.png) |
+| ![Part 20 photograph](../web/public/ssal/SSAL20.png) | ![Part 20 annotated flash](../web/public/ssal/SSAL20_ref.png) |
 
 ### Measure the flash area
 
@@ -76,8 +76,7 @@ Launch the [workbench](../README.md#run-the-live-cell). Start a dedicated sessio
 
 ```python
 import json
-from pathlib import Path
-example = json.loads(Path("traces/Part20.json").read_text())
+example = json.loads((project / "notebooks/traces/Part20.json").read_text())
 run = await cell.chat(example["sessions"][0]["instruction"])
 calls = [e for e in run["events"] if e["via"] == "Qwen Code"]
 part = run["rows"][-1]
@@ -88,7 +87,7 @@ for e in calls:
         print(parent["args"]["subagent_type"], e["tool"], e["status"])
 ```
 
-In **Harness**, inspect `verify_flash` and expand the measurement. Trace its parent to a coordinator `agent` event. In the [recorded example](../traces/Part20.json) the sequence is Inspection → Verifier → Quality → Robot. Check that the second area appears before the ticket. Verify the receipt belongs to the same shot. A question about the last shot should leave cumulative counts unchanged.
+In **Harness**, inspect `verify_flash` and expand the measurement. Trace its parent to a coordinator `agent` event. In the [recorded example](../notebooks/traces/Part20.json) the sequence is Inspection → Verifier → Quality → Robot. Check that the second area appears before the ticket. Verify the receipt belongs to the same shot. A question about the last shot should leave cumulative counts unchanged.
 
 For paired trials, use sections 2–3 of the live notebook. Run one width per fresh shift for a clean export. Save the JSON for each width through **Export shift JSON**. Keep live files apart from the supplied archives. Older prompts and tool scopes may differ from the current version. A failed assertion deserves an inspection of the first divergent call.
 
@@ -125,7 +124,7 @@ The paired records give $q=q_T=q_C=1$ in both conditions. At 100 pixels, $R=V=\v
 <a id="failure-cases"></a>
 ## 5 · Test a plausible failure
 
-Read [two historical handoffs](../traces/Quality_handoffs.json) or run section 5 of Trace Audit. In one case, the operator's flash exception required HOLD. Quality issued NG and the robot placed the part in NG. In the other, a present part with an empty list of defects required OK but received HOLD. Compare the earlier and revised specialist instructions before reading the reply.
+Read [two historical handoffs](../notebooks/traces/Quality_handoffs.json) or run section 5 of Trace Audit. In one case, the operator's flash exception required HOLD. Quality issued NG and the robot placed the part in NG. In the other, a present part with an empty list of defects required OK but received HOLD. Compare the earlier and revised specialist instructions before reading the reply.
 
 **Discussion.** Which failure would a check of destination alone miss? Both transfers satisfied their tickets. The distinction between `[]` on a present part and `NO_PART` is essential. The paired excerpts are diagnostic examples, with no estimate of population failure rate.
 

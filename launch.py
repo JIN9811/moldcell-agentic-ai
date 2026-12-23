@@ -27,7 +27,7 @@ def healthy():
 
 if not healthy():
     child = subprocess.Popen(
-        [sys.executable, "server.py"],
+        [sys.executable, str(HERE / "lab" / "server.py")],
         env={k: v for k, v in os.environ.items() if not k.endswith("_API_KEY")},
     )
     atexit.register(child.terminate)
@@ -50,7 +50,7 @@ class Pair(JupyterHandler):
         self.set_header("Cache-Control", "no-store")
         self.set_header("Content-Type", "text/html; charset=utf-8")
         self.finish(
-            (HERE / "workbench.html")
+            (HERE / "web" / "workbench.html")
             .read_text(encoding="utf-8")
             .replace("__CELL__", cell)
 

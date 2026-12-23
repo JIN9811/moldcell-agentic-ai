@@ -1,4 +1,4 @@
-"""Build browser GLBs from the published OpenUSD layers. Execute in usd/."""
+"""Build browser GLBs from the published OpenUSD layers. Execute in web/usd/."""
 
 from pxr import Usd, UsdGeom, UsdShade, Sdf, Gf
 from pathlib import Path

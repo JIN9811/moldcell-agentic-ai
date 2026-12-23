@@ -521,7 +521,7 @@ app.routes.extend(
         Mount(
             "/",
             app=StaticFiles(
-                directory=Path(__file__).resolve().parent / "dist", html=True
+                directory=Path(__file__).resolve().parents[1] / "web" / "dist", html=True
             ),
         ),
     ]

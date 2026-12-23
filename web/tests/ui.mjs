@@ -1,6 +1,5 @@
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
-import { pathToFileURL } from 'node:url'
 import { mkdir } from 'node:fs/promises'
 const folder = process.env.EVIDENCE || 'review'
 await mkdir(folder, { recursive: true })
@@ -38,7 +37,7 @@ try {
       ),
     )
   }
-  await page.goto(pathToFileURL('MoldCell.html').href + '?batch=1')
+  await page.goto(new URL('../MoldCell.html?batch=1', import.meta.url).href)
   await page.waitForSelector('canvas[data-triangles]')
   await choose('Condition', 'COLD')
   await shot('offline')

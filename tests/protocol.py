@@ -1,7 +1,7 @@
 import sys, json, threading, pathlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "lab"))
 import qwen_cell as qc
 
 

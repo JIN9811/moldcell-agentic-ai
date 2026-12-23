@@ -4,7 +4,7 @@ from pathlib import Path
 import json
 import base64
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1] / "web"
 FRAMES = tuple(json.loads((ROOT / "src/profiles.json").read_text()))
 ASSETS = ROOT / "public/ssal"
 

@@ -18,9 +18,9 @@ def code(name):
 
 
 for name in ("Trace_Audit", "Sorting_Harness"):
-    assert code(name + ".ipynb") == code(name + ".ko.ipynb"), name
+    assert code(f"notebooks/{name}.ipynb") == code(f"notebooks/{name}.ko.ipynb"), name
 for name in ("Trace_Audit", "Trace_Audit.ko"):
-    cells = read(name + ".ipynb")["cells"]
+    cells = read(f"notebooks/{name}.ipynb")["cells"]
     for cell in cells:
         if cell["cell_type"] == "code":
             assert cell["execution_count"] is not None
@@ -28,12 +28,12 @@ for name in ("Trace_Audit", "Trace_Audit.ko"):
 
 for name in ["arm", "grip", "vision", "imm"]:
     rel = Path("models", name + ".glb")
-    src = (ROOT / "public" / rel).read_bytes()
-    assert src[:4] == b"glTF" and src == (ROOT / "dist" / rel).read_bytes()
+    src = (ROOT / "web" / "public" / rel).read_bytes()
+    assert src[:4] == b"glTF" and src == (ROOT / "web" / "dist" / rel).read_bytes()
 for file in ["UR5e", "2F85", "D455", "IMM250"]:
-    assert (ROOT / "usd" / (file + ".usdc")).read_bytes()[:8] == b"PXR-USDC"
+    assert (ROOT / "web" / "usd" / (file + ".usdc")).read_bytes()[:8] == b"PXR-USDC"
 
-run = read("traces/Part20.json")
+run = read("notebooks/traces/Part20.json")
 assert not run["running"] and not run["error"]
 (row,) = run["rows"]
 assert row["specimen"] == "SSAL20" and row["shot"] == 1

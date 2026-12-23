@@ -1,4 +1,4 @@
--r requirements.txt
+-r lab/requirements.txt
 ipywidgets>=8.1,<9
 jupyterlab>=4.3,<5
 ipykernel>=6

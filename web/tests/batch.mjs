@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright-core'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
@@ -15,7 +16,7 @@ try {
   )
   const proc = spawn(
     'python',
-    ['-u', 'studies/evaluate.py', process.argv[2] || 'replication.json'],
+    ['-u', fileURLToPath(new URL('../../notebooks/studies/evaluate.py', import.meta.url)), process.argv[2] || 'replication.json'],
     { stdio: 'inherit' },
   )
   const [code] = await once(proc, 'exit')

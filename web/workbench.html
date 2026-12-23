@@ -17,14 +17,14 @@ const cell=document.querySelector('#cell'), book=document.querySelector('#book')
 const view = new URLSearchParams(location.search).get("view")
 cell.src='__CELL__/?workspace=1'+(view==='monitor'?'':view==='photo'?'&ssal=1':'&lesson=1')
 function toggleNotebook(on,photo=false){
- if(on&&!book.getAttribute('src'))book.src=photo?'/doc/tree/studies/SSAL_Workcell.ipynb':'/doc/tree/studies/Agentic_AI.ipynb'
+ if(on&&!book.getAttribute('src'))book.src=photo?'/doc/tree/notebooks/studies/SSAL_Workcell.ipynb':'/doc/tree/notebooks/studies/Agentic_AI.ipynb'
  document.body.classList.toggle('split',on)
  cell.contentWindow.postMessage({split:on},'__CELL__')
 }
 window.onmessage=e=>{
  if(e.source!==cell.contentWindow||e.origin!=='__CELL__')return
  if(e.data==='notebook'||e.data==='photo-notebook')toggleNotebook(!document.body.classList.contains('split'),e.data==='photo-notebook')
- if(e.data==='sort-notebook'){if(!book.getAttribute('src'))book.src='/doc/tree/Sorting_Harness.ipynb'; toggleNotebook(!document.body.classList.contains('split'))}
+ if(e.data==='sort-notebook'){if(!book.getAttribute('src'))book.src='/doc/tree/notebooks/Sorting_Harness.ipynb'; toggleNotebook(!document.body.classList.contains('split'))}
  if(e.data==='monitor')toggleNotebook(false)
  if(e.data==='fullscreen')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 }

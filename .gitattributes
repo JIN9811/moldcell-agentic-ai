@@ -6,7 +6,7 @@
 *.jpg binary
 *.csv -text
 *.ipynb text eol=lf
-dist/** linguist-generated
-MoldCell.html linguist-generated
-studies/matched.json linguist-generated
-studies/study.json linguist-generated
+web/dist/** linguist-generated
+web/MoldCell.html linguist-generated
+notebooks/studies/matched.json linguist-generated
+notebooks/studies/study.json linguist-generated

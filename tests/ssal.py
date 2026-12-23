@@ -4,10 +4,10 @@ import csv, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "lab"))
 from specimens import FRAMES, inspect_photo
 
-with open(ROOT / "inspection/flash_holdout.csv") as f:
+with open(ROOT / "lab/inspection/flash_holdout.csv") as f:
     rows = {r["frame"]: r for r in csv.DictReader(f)}
 assert len(FRAMES) == 5
 for frame in FRAMES:

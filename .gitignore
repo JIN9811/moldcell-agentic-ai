@@ -12,9 +12,9 @@ __pycache__/
 .shift-restart.json
 node_modules/
 review/
-usd/.source/
-inspection/SSAL/
-inspection/*.parquet
+web/usd/.source/
+lab/inspection/SSAL/
+lab/inspection/*.parquet
 .DS_Store
 
 .venv-usd/

@@ -48,7 +48,7 @@ def rim(im, mask):
 
 
 def main(folder):
-    dest = ROOT.parent / "public" / "ssal"
+    dest = ROOT.parents[1] / "web" / "public" / "ssal"
     dest.mkdir(parents=True, exist_ok=True)
     profiles = {}
     for i in (5, 10, 15, 20, 25):
@@ -64,7 +64,7 @@ def main(folder):
         assert cv.imwrite(str(dest / f"{name}.png"), frame)
         assert cv.imwrite(str(dest / f"{name}_ref.png"), mask.astype("uint8") * 255)
         profiles[name] = rim(frame, mask)
-    (ROOT.parent / "src" / "profiles.json").write_text(
+    (ROOT.parents[1] / "web" / "src" / "profiles.json").write_text(
         json.dumps(profiles, separators=(",", ":")) + "\n"
     )
 

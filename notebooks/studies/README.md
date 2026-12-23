@@ -1,8 +1,8 @@
 # Supplementary studies · 보조 실험
 
-For the main workshop, open the [lab guide](../docs/tutorial.md) and [live notebook](../Sorting_Harness.ipynb). The files below document earlier runs and separate experiments.
+For the main workshop, open the [lab guide](../../docs/tutorial.md) and [live notebook](../Sorting_Harness.ipynb). The files below document earlier runs and separate experiments.
 
-본 실습은 [실습 안내서](../docs/tutorial.ko.md)와 [실시간 노트북](../Sorting_Harness.ko.ipynb)에서 시작한다. 이 폴더에는 이전 실행 기록과 별도 실험 자료를 모았다.
+본 실습은 [실습 안내서](../../docs/tutorial.ko.md)와 [실시간 노트북](../Sorting_Harness.ko.ipynb)에서 시작한다. 이 폴더에는 이전 실행 기록과 별도 실험 자료를 모았다.
 
 | Question / 실험 질문 | Notebook or records / 노트북과 기록 |
 |---|---|
@@ -19,4 +19,4 @@ Run the archived trial check from the repository root. It reads the saved data l
 python tests/records.py
 ```
 
-[Implementation details](../docs/reference.md) · [Reproduction notes / 재현 절차](../docs/reproduce.md)
+[Implementation details](../../docs/reference.md) · [Reproduction notes / 재현 절차](../../docs/reproduce.md)

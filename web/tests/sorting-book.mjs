@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { mkdir } from 'node:fs/promises'
 import { chromium } from 'playwright-core'
 import { execFile } from 'node:child_process'
@@ -12,7 +13,7 @@ const errors = []
 page.on('pageerror', (e) => errors.push(e.message))
 try {
   const url = 'http://127.0.0.1:' + process.env.MOLDCELL_PORT
-  await page.goto(url + '/?batch=1&ssal=1')
+  await page.goto(url + '/?batch=1&lesson=1')
   await page.getByText('MCP connected').waitFor({ timeout: 20000 })
   const dir = process.env.EVIDENCE || 'review'
   await mkdir(dir, { recursive: true })
@@ -27,23 +28,23 @@ try {
       '--execute',
       '--ExecutePreprocessor.timeout=540',
       '--output-dir=' + dir,
-      'studies/SSAL_Workcell.ipynb',
+      fileURLToPath(new URL('../../notebooks/Sorting_Harness.ipynb', import.meta.url)),
     ],
     { timeout: 650000 },
   )
   const j = await (await fetch(url + '/api/status')).json()
-  assert.equal(j.rows.length, 5)
-  assert.deepEqual(j.rows.at(-1).counts, [0, 2, 3])
-  assert.equal(
-    j.events.filter((e) => e.via === 'Qwen Code').length,
-    j.mode === 'rules' ? 0 : 30,
+  assert.equal(j.rows.length, 7)
+  assert.deepEqual(
+    j.rows.map((r) => r.bin),
+    ['NG', 'HOLD', 'OK', 'NG', 'HOLD', 'NG', 'HOLD'],
   )
-  await page.screenshot({ path: dir + '/notebookResult.png' })
+  assert(j.sessions.every((s) => s.status === 'complete'))
+  await page.screenshot({ path: dir + '/notebook-sort.png' })
   assert.deepEqual(errors, [])
   console.log(
     'PASS',
-    j.mode,
-    j.rows.map((r) => [r.specimen, r.bin, r.change]),
+    j.rows.map((r) => [r.shot, r.bin, r.findings]),
+    j.sessions.length,
   )
 } finally {
   await browser.close()

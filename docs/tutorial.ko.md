@@ -1,6 +1,6 @@
 # 코디네이터는 언제 재검사를 요청해야 하는가
 
-[English](tutorial.md) · [설치](../README.ko.md) · [오프라인 분석](../Trace_Audit.ko.ipynb) · [실시간 소팅](../Sorting_Harness.ko.ipynb) · [검증 절차](reproduce.md)
+[English](tutorial.md) · [설치](../README.ko.md) · [오프라인 분석](../notebooks/Trace_Audit.ko.ipynb) · [실시간 소팅](../notebooks/Sorting_Harness.ko.ipynb) · [검증 절차](reproduce.md)
 
 **연구 질문.** 사진과 검출기를 고정했을 때 작업자가 지정한 재검사 범위는 코디네이터의 역할 선택, 품질 에이전트에게 전달되는 증거, 로봇의 최종 목적지를 어떻게 바꾸는가?
 
@@ -16,15 +16,15 @@
 | 품질 판정 | 검사 보고서, 작업 정책, 선택적인 재측정값, 부품 ID | Quality가 `issue_ticket`에 보낸 목적지와 이유는 무엇인가? |
 | 적재 | 모의 이송과 상태 재조회 | 지그, 부품 번호, 수량 증가분이 판정표와 일치하는가? |
 
-[코디네이터의 지시문](../agents/coordinator.md)은 재검사 범위 정보를 사용하도록 명시한다. [Python 코드](../team.py)가 그 값을 계산한다. 모델은 이 조건 안에서 네이티브 도구와 인자를 선택한다. [어댑터](../native_qwen.py)는 역할별 증거와 허용 도구를 제공한다. 전문 에이전트는 지시문, 문맥, 도구 권한이 다르고 기반 모델은 같다. 이 실험은 순차적으로 위임하는 계층형 시스템을 다룬다. 역할별 독립 학습이나 병렬 처리에 관한 근거는 제공하지 않는다.
+[코디네이터의 지시문](../lab/agents/coordinator.md)은 재검사 범위 정보를 사용하도록 명시한다. [Python 코드](../lab/team.py)가 그 값을 계산한다. 모델은 이 조건 안에서 네이티브 도구와 인자를 선택한다. [어댑터](../lab/native_qwen.py)는 역할별 증거와 허용 도구를 제공한다. 전문 에이전트는 지시문, 문맥, 도구 권한이 다르고 기반 모델은 같다. 이 실험은 순차적으로 위임하는 계층형 시스템을 다룬다. 역할별 독립 학습이나 병렬 처리에 관한 근거는 제공하지 않는다.
 
 ## 2 · 사진에서 출발하기
 
-[오프라인 분석 노트북](../Trace_Audit.ko.ipynb) 1–3절을 실행한다. 예측을 적는 동안에는 정답 마스크를 가린다.
+[오프라인 분석 노트북](../notebooks/Trace_Audit.ko.ipynb) 1–3절을 실행한다. 예측을 적는 동안에는 정답 마스크를 가린다.
 
 | 검출기 입력 | 사후 평가용 정답 마스크 |
 |---|---|
-| ![Part 20 사진](../public/ssal/SSAL20.png) | ![사람이 표시한 플래시 영역](../public/ssal/SSAL20_ref.png) |
+| ![Part 20 사진](../web/public/ssal/SSAL20.png) | ![사람이 표시한 플래시 영역](../web/public/ssal/SSAL20_ref.png) |
 
 ### 플래시 면적 측정
 
@@ -76,8 +76,7 @@ $$
 
 ```python
 import json
-from pathlib import Path
-example = json.loads(Path("traces/Part20.json").read_text())
+example = json.loads((project / "notebooks/traces/Part20.json").read_text())
 run = await cell.chat(example["sessions"][0]["instruction"])
 calls = [e for e in run["events"] if e["via"] == "Qwen Code"]
 part = run["rows"][-1]
@@ -88,7 +87,7 @@ for e in calls:
         print(parent["args"]["subagent_type"], e["tool"], e["status"])
 ```
 
-**Harness**에서 `verify_flash`를 열고 측정값을 찾는다. 부모 ID를 따라가 코디네이터의 `agent` 호출에 연결한다. [기록된 단일 부품 실험](../traces/Part20.json)의 순서는 Inspection → Verifier → Quality → Robot이다. 두 번째 면적이 판정표 발행 전에 전달됐는지, 적재 결과의 부품 ID가 일치하는지 확인한다. 마지막 부품의 판정 이유만 물어보면 누적 수량은 유지돼야 한다.
+**Harness**에서 `verify_flash`를 열고 측정값을 찾는다. 부모 ID를 따라가 코디네이터의 `agent` 호출에 연결한다. [기록된 단일 부품 실험](../notebooks/traces/Part20.json)의 순서는 Inspection → Verifier → Quality → Robot이다. 두 번째 면적이 판정표 발행 전에 전달됐는지, 적재 결과의 부품 ID가 일치하는지 확인한다. 마지막 부품의 판정 이유만 물어보면 누적 수량은 유지돼야 한다.
 
 짝지은 비교를 하려면 실시간 노트북의 2–3절을 실행한다. 두 조건을 새 작업으로 분리하고 각각 **Export shift JSON**으로 저장한다. 보관된 기록은 덮어쓰지 않는다. 예전 세션과 현재 버전의 역할 지시문과 도구 범위가 다를 수 있다. 검증에 실패하면 최초로 달라진 호출을 찾는다.
 
@@ -125,7 +124,7 @@ $$
 <a id="failure-cases"></a>
 ## 5 · 적재에 성공한 실패 사례 분석
 
-[과거의 두 사례](../traces/Quality_handoffs.json)를 읽거나 분석 노트북 5절을 실행한다. 첫 사례에서는 플래시 예외 정책에 따라 HOLD가 필요했으나 Quality가 NG를 발행하고 로봇도 NG에 놓았다. 두 번째 사례에서는 부품이 존재하고 결함 목록이 비어 있으므로 OK가 맞지만 HOLD로 판정했다. 응답을 보기 전에 수정 전후의 역할 지시문을 먼저 비교한다.
+[과거의 두 사례](../notebooks/traces/Quality_handoffs.json)를 읽거나 분석 노트북 5절을 실행한다. 첫 사례에서는 플래시 예외 정책에 따라 HOLD가 필요했으나 Quality가 NG를 발행하고 로봇도 NG에 놓았다. 두 번째 사례에서는 부품이 존재하고 결함 목록이 비어 있으므로 OK가 맞지만 HOLD로 판정했다. 응답을 보기 전에 수정 전후의 역할 지시문을 먼저 비교한다.
 
 **토론.** 목적지 일치 여부만 확인하면 무엇을 놓치는가? 두 사례 모두 로봇은 판정표를 따랐다. 부품이 있는 상태에서의 `[]`와 부품이 없는 `NO_PART`를 구분해야 한다. 이 사례는 오류 원인을 분석하기 위한 자료다. 모집단의 오류율을 추정할 수는 없다.
 

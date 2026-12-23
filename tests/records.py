@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-runs = json.loads((Path(__file__).resolve().parents[1] / "studies" / "study.json").read_text())
+runs = json.loads((Path(__file__).resolve().parents[1] / "notebooks" / "studies" / "study.json").read_text())
 pairs = {(t["study"], t["goal"]): t for t in runs}
 assert len(runs) == len(pairs) == 8
 first = runs[0]["rows"][0]
